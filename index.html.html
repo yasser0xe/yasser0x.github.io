@@ -1,0 +1,3037 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أكاديمية الأمن السيبراني</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060608;
+  --bg2: #0d0d12;
+  --bg3: #12121a;
+  --bg4: #1a1a24;
+  --card: #111118;
+  --card2: #16161f;
+  --border: #1e1e2e;
+  --border2: #2a2a3d;
+  --green: #00ff88;
+  --green2: #00cc6a;
+  --green3: #004422;
+  --blue: #00aaff;
+  --blue2: #0077cc;
+  --blue3: #002244;
+  --purple: #aa44ff;
+  --purple2: #7722cc;
+  --purple3: #220044;
+  --red: #ff3355;
+  --orange: #ff8800;
+  --yellow: #ffcc00;
+  --text: #e8e8f0;
+  --text2: #a0a0b8;
+  --text3: #606070;
+  --glow-green: 0 0 20px rgba(0,255,136,0.3);
+  --glow-blue: 0 0 20px rgba(0,170,255,0.3);
+  --glow-purple: 0 0 20px rgba(170,68,255,0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  direction: rtl;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--green); }
+
+/* ANIMATED BACKGROUND */
+.bg-grid {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background-image: linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none; z-index: 0;
+}
+
+/* LAYOUT */
+#app { position: relative; z-index: 1; min-height: 100vh; }
+
+/* SCREENS */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: flex; flex-direction: column; }
+
+/* ============ WELCOME SCREEN ============ */
+#welcome-screen {
+  align-items: center; justify-content: center;
+  text-align: center; padding: 40px 20px;
+  background: radial-gradient(ellipse at center, #0a0a14 0%, #060608 70%);
+}
+
+.welcome-logo {
+  font-size: 64px; margin-bottom: 20px;
+  filter: drop-shadow(0 0 20px var(--green));
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%,100% { filter: drop-shadow(0 0 20px var(--green)); }
+  50% { filter: drop-shadow(0 0 40px var(--green)) drop-shadow(0 0 80px rgba(0,255,136,0.3)); }
+}
+
+.welcome-title {
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--green), var(--blue), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin-bottom: 12px; line-height: 1.2;
+}
+
+.welcome-subtitle {
+  font-size: clamp(14px, 2vw, 18px); color: var(--text2);
+  margin-bottom: 40px; line-height: 1.8;
+}
+
+.welcome-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px; max-width: 700px; margin: 0 auto 40px;
+}
+
+.welcome-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px 16px; text-align: center;
+  transition: all 0.3s ease; cursor: default;
+}
+
+.welcome-card:hover {
+  border-color: var(--green); box-shadow: var(--glow-green);
+  transform: translateY(-4px);
+}
+
+.welcome-card .icon { font-size: 32px; margin-bottom: 8px; }
+.welcome-card .label { font-size: 14px; font-weight: 600; color: var(--green); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--green), var(--blue));
+  color: #000; border: none; padding: 16px 40px;
+  font-size: 18px; font-weight: 700; border-radius: 12px;
+  cursor: pointer; font-family: 'Cairo', sans-serif;
+  transition: all 0.3s ease; position: relative; overflow: hidden;
+}
+
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,255,136,0.4); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  background: transparent; color: var(--blue);
+  border: 1px solid var(--blue); padding: 12px 28px;
+  font-size: 16px; font-weight: 600; border-radius: 10px;
+  cursor: pointer; font-family: 'Cairo', sans-serif;
+  transition: all 0.3s ease; margin-top: 12px;
+}
+
+.btn-secondary:hover { background: rgba(0,170,255,0.1); box-shadow: var(--glow-blue); }
+
+.btn-ghost {
+  background: transparent; color: var(--text2);
+  border: 1px solid var(--border2); padding: 10px 22px;
+  font-size: 14px; font-weight: 600; border-radius: 8px;
+  cursor: pointer; font-family: 'Cairo', sans-serif;
+  transition: all 0.3s ease;
+}
+.btn-ghost:hover { border-color: var(--text2); color: var(--text); }
+
+/* ============ QUIZ SCREEN ============ */
+#quiz-screen { padding: 20px; align-items: center; justify-content: flex-start; }
+
+.quiz-container {
+  max-width: 720px; width: 100%; margin: 0 auto;
+}
+
+.quiz-header {
+  text-align: center; margin-bottom: 30px;
+  padding: 30px; background: var(--card);
+  border: 1px solid var(--border); border-radius: 16px;
+}
+
+.quiz-header h2 {
+  font-size: 26px; font-weight: 700;
+  background: linear-gradient(135deg, var(--green), var(--blue));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin-bottom: 8px;
+}
+
+.quiz-progress-bar {
+  width: 100%; height: 6px; background: var(--border);
+  border-radius: 3px; margin: 16px 0 8px; overflow: hidden;
+}
+
+.quiz-progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--green), var(--blue));
+  border-radius: 3px; transition: width 0.4s ease;
+}
+
+.quiz-counter { font-size: 14px; color: var(--text2); }
+
+.question-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px; margin-bottom: 20px;
+}
+
+.question-text {
+  font-size: 18px; font-weight: 600; margin-bottom: 20px;
+  line-height: 1.7; color: var(--text);
+}
+
+.options-grid { display: flex; flex-direction: column; gap: 12px; }
+
+.option-btn {
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text); padding: 14px 18px; border-radius: 10px;
+  cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 15px;
+  text-align: right; transition: all 0.2s ease; line-height: 1.5;
+}
+
+.option-btn:hover { border-color: var(--blue); background: rgba(0,170,255,0.05); }
+.option-btn.correct { border-color: var(--green); background: rgba(0,255,136,0.08); color: var(--green); }
+.option-btn.wrong { border-color: var(--red); background: rgba(255,51,85,0.08); color: var(--red); }
+
+/* ============ MAIN APP ============ */
+#main-screen { flex-direction: row; }
+
+/* SIDEBAR */
+.sidebar {
+  width: 260px; min-height: 100vh; background: var(--bg2);
+  border-left: 1px solid var(--border); display: flex;
+  flex-direction: column; position: fixed; right: 0; top: 0;
+  z-index: 100; transition: transform 0.3s ease;
+}
+
+.sidebar-logo {
+  padding: 20px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+
+.sidebar-logo .logo-icon { font-size: 28px; }
+.sidebar-logo .logo-text { font-size: 16px; font-weight: 700; color: var(--green); line-height: 1.2; }
+.sidebar-logo .logo-sub { font-size: 11px; color: var(--text3); }
+
+.sidebar-user {
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+  background: var(--bg3);
+}
+
+.user-level-badge {
+  display: inline-block; background: var(--green3);
+  color: var(--green); border: 1px solid rgba(0,255,136,0.3);
+  padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.user-progress { font-size: 12px; color: var(--text3); margin-bottom: 6px; }
+
+.mini-progress-bar {
+  width: 100%; height: 4px; background: var(--border);
+  border-radius: 2px; overflow: hidden;
+}
+
+.mini-progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--green), var(--blue));
+  border-radius: 2px; transition: width 0.5s ease;
+}
+
+.sidebar-nav { flex: 1; overflow-y: auto; padding: 12px 0; }
+
+.nav-section-label {
+  padding: 8px 20px 4px; font-size: 10px; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 1px; font-weight: 700;
+}
+
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 20px; cursor: pointer; transition: all 0.2s ease;
+  border-right: 3px solid transparent; font-size: 14px;
+  color: var(--text2);
+}
+
+.nav-item:hover { background: var(--bg3); color: var(--text); border-right-color: var(--border2); }
+.nav-item.active { background: rgba(0,255,136,0.05); color: var(--green); border-right-color: var(--green); }
+.nav-item .nav-icon { font-size: 18px; width: 22px; text-align: center; }
+.nav-item .nav-label { flex: 1; }
+.nav-item .nav-count {
+  font-size: 10px; background: var(--border); color: var(--text3);
+  padding: 2px 6px; border-radius: 10px;
+}
+.nav-item.active .nav-count { background: rgba(0,255,136,0.2); color: var(--green); }
+
+/* MAIN CONTENT */
+.main-content {
+  margin-right: 260px; flex: 1; min-height: 100vh;
+  padding: 0; overflow-y: auto;
+}
+
+/* TOP BAR */
+.topbar {
+  height: 60px; background: var(--bg2); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 24px;
+  position: sticky; top: 0; z-index: 50; gap: 12px;
+}
+
+.topbar-title { font-size: 18px; font-weight: 700; flex: 1; }
+.topbar-actions { display: flex; gap: 8px; align-items: center; }
+
+.topbar-btn {
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text2); padding: 7px 14px; border-radius: 8px;
+  cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 13px;
+  transition: all 0.2s ease;
+}
+.topbar-btn:hover { border-color: var(--green); color: var(--green); }
+
+/* CONTENT AREA */
+.content-area { padding: 28px; }
+
+/* ============ DASHBOARD ============ */
+.dashboard-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px; margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px; position: relative; overflow: hidden;
+}
+
+.stat-card::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 100%; height: 2px;
+}
+
+.stat-card.green::before { background: linear-gradient(90deg, var(--green), transparent); }
+.stat-card.blue::before { background: linear-gradient(90deg, var(--blue), transparent); }
+.stat-card.purple::before { background: linear-gradient(90deg, var(--purple), transparent); }
+.stat-card.orange::before { background: linear-gradient(90deg, var(--orange), transparent); }
+
+.stat-value { font-size: 36px; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+.stat-label { font-size: 13px; color: var(--text2); }
+.stat-card.green .stat-value { color: var(--green); }
+.stat-card.blue .stat-value { color: var(--blue); }
+.stat-card.purple .stat-value { color: var(--purple); }
+.stat-card.orange .stat-value { color: var(--orange); }
+
+.section-title {
+  font-size: 20px; font-weight: 700; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 10px; color: var(--text);
+}
+
+.section-title .st-line {
+  flex: 1; height: 1px; background: var(--border);
+}
+
+/* COURSE CARDS */
+.courses-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px; margin-bottom: 28px;
+}
+
+.course-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px; cursor: pointer;
+  transition: all 0.3s ease; position: relative; overflow: hidden;
+}
+
+.course-card:hover {
+  transform: translateY(-3px); border-color: var(--border2);
+}
+
+.course-card:hover.net { border-color: var(--blue); box-shadow: var(--glow-blue); }
+.course-card:hover.linux { border-color: var(--green); box-shadow: var(--glow-green); }
+.course-card:hover.cyber { border-color: var(--purple); box-shadow: var(--glow-purple); }
+.course-card:hover.pentest { border-color: var(--orange); box-shadow: 0 0 20px rgba(255,136,0,0.3); }
+.course-card:hover.attacks { border-color: var(--red); box-shadow: 0 0 20px rgba(255,51,85,0.3); }
+
+.course-icon { font-size: 40px; margin-bottom: 12px; }
+.course-name { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.course-desc { font-size: 13px; color: var(--text2); line-height: 1.6; margin-bottom: 14px; }
+.course-meta { display: flex; gap: 12px; font-size: 12px; color: var(--text3); }
+.course-meta span { display: flex; align-items: center; gap: 4px; }
+
+.course-progress-wrap { margin-top: 14px; }
+.course-progress-bar { width: 100%; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.course-progress-fill { height: 100%; border-radius: 2px; transition: width 0.5s ease; }
+.net .course-progress-fill { background: var(--blue); }
+.linux .course-progress-fill { background: var(--green); }
+.cyber .course-progress-fill { background: var(--purple); }
+.pentest .course-progress-fill { background: var(--orange); }
+.attacks .course-progress-fill { background: var(--red); }
+
+.course-progress-text { font-size: 11px; color: var(--text3); margin-top: 4px; text-align: left; }
+
+/* ============ LESSON VIEW ============ */
+.lesson-header {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px; margin-bottom: 20px;
+  display: flex; align-items: flex-start; gap: 16px;
+}
+
+.lesson-header-icon { font-size: 48px; flex-shrink: 0; }
+.lesson-header-info { flex: 1; }
+.lesson-header-title { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+.lesson-header-meta { font-size: 13px; color: var(--text2); }
+
+.lesson-actions { display: flex; gap: 10px; margin-top: 14px; }
+
+.btn-complete {
+  background: var(--green3); border: 1px solid var(--green);
+  color: var(--green); padding: 10px 20px; border-radius: 8px;
+  cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 14px;
+  font-weight: 600; transition: all 0.2s ease;
+}
+.btn-complete:hover { background: var(--green); color: #000; }
+.btn-complete.done { background: var(--green); color: #000; cursor: default; }
+
+/* LESSON CONTENT */
+.lesson-content {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 28px; margin-bottom: 20px;
+  line-height: 1.9;
+}
+
+.lesson-content h3 {
+  font-size: 18px; font-weight: 700; color: var(--green);
+  margin: 24px 0 12px; display: flex; align-items: center; gap: 8px;
+}
+
+.lesson-content h3:first-child { margin-top: 0; }
+
+.lesson-content p {
+  color: var(--text2); margin-bottom: 14px; font-size: 15px; line-height: 1.9;
+}
+
+.lesson-content ul, .lesson-content ol {
+  color: var(--text2); padding-right: 24px; margin-bottom: 14px;
+}
+
+.lesson-content li { margin-bottom: 8px; font-size: 15px; }
+
+/* TERM HIGHLIGHT */
+.term {
+  color: var(--blue); font-weight: 600; cursor: pointer;
+  border-bottom: 1px dashed var(--blue); position: relative;
+  white-space: nowrap;
+}
+
+.term-info-btn {
+  font-size: 11px; vertical-align: super; cursor: pointer;
+  color: var(--blue); margin-right: 2px;
+}
+
+.term:hover { color: var(--green); border-bottom-color: var(--green); }
+
+/* INFO BOX */
+.info-box {
+  background: var(--bg3); border: 1px solid var(--blue);
+  border-radius: 10px; padding: 16px; margin: 16px 0;
+  border-right: 3px solid var(--blue);
+}
+
+.info-box.green { border-color: var(--green); border-right-color: var(--green); }
+.info-box.purple { border-color: var(--purple); border-right-color: var(--purple); }
+.info-box.orange { border-color: var(--orange); border-right-color: var(--orange); }
+.info-box.red { border-color: var(--red); border-right-color: var(--red); }
+
+.info-box .ib-title {
+  font-size: 14px; font-weight: 700; margin-bottom: 8px;
+  color: var(--blue);
+}
+.info-box.green .ib-title { color: var(--green); }
+.info-box.purple .ib-title { color: var(--purple); }
+.info-box.orange .ib-title { color: var(--orange); }
+.info-box.red .ib-title { color: var(--red); }
+
+.info-box p { font-size: 14px; color: var(--text2); margin: 0; }
+
+/* CODE BLOCK */
+.code-block {
+  background: #0a0a0f; border: 1px solid var(--border2);
+  border-radius: 8px; padding: 16px; margin: 14px 0;
+  font-family: 'Courier New', monospace; font-size: 14px;
+  color: var(--green); overflow-x: auto; direction: ltr; text-align: left;
+  line-height: 1.6;
+}
+
+/* PRACTICAL SECTION */
+.practical-section {
+  background: rgba(0,255,136,0.04); border: 1px solid rgba(0,255,136,0.2);
+  border-radius: 12px; padding: 20px; margin: 20px 0;
+}
+
+.practical-section .ps-title {
+  font-size: 16px; font-weight: 700; color: var(--green);
+  margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+}
+
+/* STEP FLOW */
+.step-flow { display: flex; flex-direction: column; gap: 0; }
+.step-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 14px 0; position: relative;
+}
+
+.step-item::before {
+  content: ''; position: absolute; right: 15px; top: 40px;
+  bottom: -14px; width: 2px; background: var(--border);
+}
+
+.step-item:last-child::before { display: none; }
+
+.step-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--green3); border: 2px solid var(--green);
+  color: var(--green); font-size: 14px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-body { flex: 1; }
+.step-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.step-desc { font-size: 13px; color: var(--text2); line-height: 1.7; }
+
+/* LESSON NAV */
+.lesson-nav {
+  display: flex; gap: 12px; justify-content: space-between;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px 20px;
+}
+
+.lesson-nav-btn {
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text2); padding: 10px 20px; border-radius: 8px;
+  cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 14px;
+  transition: all 0.2s ease; display: flex; align-items: center; gap: 8px;
+}
+
+.lesson-nav-btn:hover { border-color: var(--green); color: var(--green); }
+.lesson-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* COURSE LIST */
+.lesson-list { margin-bottom: 20px; }
+
+.lesson-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 10px;
+  margin-bottom: 8px; transition: all 0.2s ease;
+  background: var(--card);
+}
+
+.lesson-item:hover { border-color: var(--border2); background: var(--card2); }
+.lesson-item.active { border-color: var(--green); background: rgba(0,255,136,0.04); }
+.lesson-item.completed .lesson-check { color: var(--green); }
+
+.lesson-num { font-size: 12px; color: var(--text3); width: 28px; text-align: center; }
+.lesson-info { flex: 1; }
+.lesson-item-title { font-size: 14px; font-weight: 600; }
+.lesson-item-meta { font-size: 12px; color: var(--text3); }
+.lesson-check { font-size: 16px; color: var(--border2); }
+.lesson-item.completed .lesson-item-title { color: var(--text2); }
+
+/* POPUP */
+.popup-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8); z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+}
+
+.popup-overlay.show { opacity: 1; pointer-events: all; }
+
+.popup {
+  background: var(--bg2); border: 1px solid var(--border2);
+  border-radius: 16px; padding: 28px; max-width: 560px; width: 100%;
+  max-height: 80vh; overflow-y: auto;
+  transform: scale(0.9) translateY(20px); transition: transform 0.3s ease;
+}
+
+.popup-overlay.show .popup { transform: scale(1) translateY(0); }
+
+.popup-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 16px;
+}
+
+.popup-title { font-size: 20px; font-weight: 700; color: var(--blue); }
+.popup-close {
+  background: none; border: none; color: var(--text2);
+  font-size: 22px; cursor: pointer; line-height: 1;
+  padding: 4px; transition: color 0.2s;
+}
+.popup-close:hover { color: var(--red); }
+
+.popup-section { margin-bottom: 16px; }
+.popup-section h4 {
+  font-size: 13px; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--text3); margin-bottom: 6px; font-weight: 700;
+}
+.popup-section p { font-size: 14px; color: var(--text2); line-height: 1.7; }
+
+/* NOTES */
+.notes-area { padding: 28px; }
+.notes-textarea {
+  width: 100%; min-height: 300px; background: var(--card);
+  border: 1px solid var(--border); color: var(--text);
+  padding: 16px; border-radius: 12px; font-family: 'Cairo', sans-serif;
+  font-size: 14px; line-height: 1.8; resize: vertical;
+  direction: rtl; transition: border-color 0.2s;
+}
+.notes-textarea:focus { outline: none; border-color: var(--green); }
+.notes-save-row { display: flex; justify-content: flex-end; margin-top: 12px; gap: 10px; }
+.notes-saved-msg { color: var(--green); font-size: 13px; align-self: center; display: none; }
+.notes-saved-msg.show { display: block; }
+
+/* RESULT */
+.result-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 32px; text-align: center;
+  max-width: 560px; margin: 0 auto;
+}
+
+.result-badge {
+  display: inline-block; padding: 10px 28px; border-radius: 30px;
+  font-size: 22px; font-weight: 900; margin: 16px 0 8px;
+}
+
+.result-score { font-size: 48px; font-weight: 900; margin-bottom: 4px; }
+.result-level { font-size: 16px; color: var(--text2); margin-bottom: 20px; }
+.result-desc { font-size: 14px; color: var(--text3); line-height: 1.8; margin-bottom: 24px; }
+
+/* HAMBURGER */
+.hamburger {
+  display: none; background: none; border: 1px solid var(--border);
+  color: var(--text); width: 36px; height: 36px; border-radius: 8px;
+  cursor: pointer; font-size: 18px; transition: all 0.2s;
+}
+.hamburger:hover { border-color: var(--green); color: var(--green); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(100%);
+    box-shadow: -4px 0 20px rgba(0,0,0,0.5);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-right: 0; }
+  .hamburger { display: flex; align-items: center; justify-content: center; }
+  .dashboard-grid { grid-template-columns: 1fr 1fr; }
+  .courses-grid { grid-template-columns: 1fr; }
+  .content-area { padding: 16px; }
+}
+
+.overlay-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  z-index: 99;
+}
+.overlay-backdrop.show { display: block; }
+
+/* ANIMATIONS */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 0.35s ease forwards; }
+
+.tag {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 700; margin: 2px;
+}
+
+.tag.blue { background: rgba(0,170,255,0.15); color: var(--blue); border: 1px solid rgba(0,170,255,0.3); }
+.tag.green { background: rgba(0,255,136,0.1); color: var(--green); border: 1px solid rgba(0,255,136,0.3); }
+.tag.purple { background: rgba(170,68,255,0.1); color: var(--purple); border: 1px solid rgba(170,68,255,0.3); }
+
+/* BREADCRUMB */
+.breadcrumb { font-size: 13px; color: var(--text3); display: flex; align-items: center; gap: 6px; }
+.breadcrumb .bc-sep { color: var(--border2); }
+.breadcrumb .bc-link { cursor: pointer; color: var(--blue); }
+.breadcrumb .bc-link:hover { color: var(--green); }
+
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div id="app">
+
+<!-- WELCOME SCREEN -->
+<div id="welcome-screen" class="screen active">
+  <div class="welcome-logo">🛡️</div>
+  <h1 class="welcome-title">أكاديمية الأمن السيبراني</h1>
+  <p class="welcome-subtitle">
+    تعلّم الشبكات، لينكس، والأمن السيبراني من الصفر<br>
+    بمحتوى عربي احترافي متكامل
+  </p>
+  <div class="welcome-cards">
+    <div class="welcome-card"><div class="icon">🌐</div><div class="label">الشبكات</div></div>
+    <div class="welcome-card"><div class="icon">🐧</div><div class="label">لينكس</div></div>
+    <div class="welcome-card"><div class="icon">🔒</div><div class="label">الأمن السيبراني</div></div>
+    <div class="welcome-card"><div class="icon">🗺️</div><div class="label">مسارات الأمن</div></div>
+    <div class="welcome-card"><div class="icon">⚔️</div><div class="label">الهجمات</div></div>
+  </div>
+  <button class="btn-primary" onclick="startQuiz()">🎯 ابدأ بتحديد مستواك</button>
+  <br>
+  <button class="btn-secondary" onclick="skipToMain()">تخطي التقييم والبدء مباشرة</button>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quiz-screen" class="screen">
+  <div class="quiz-container fade-in">
+    <div class="quiz-header">
+      <h2>🎯 اختبار تحديد المستوى</h2>
+      <p style="color:var(--text2);font-size:13px">أجب على الأسئلة لتحديد مستواك ووضع خطة تعلم مناسبة</p>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qProgressFill" style="width:0%"></div></div>
+      <div class="quiz-counter" id="qCounter">السؤال 1 من 18</div>
+    </div>
+    <div id="questionArea"></div>
+  </div>
+</div>
+
+<!-- QUIZ RESULT -->
+<div id="result-screen" class="screen" style="align-items:center;justify-content:center;padding:40px 20px;text-align:center">
+  <div class="result-card fade-in">
+    <div style="font-size:64px;margin-bottom:12px" id="resultEmoji">🎉</div>
+    <h2 style="font-size:24px;font-weight:700;margin-bottom:8px">نتيجة التقييم</h2>
+    <div class="result-score" id="resultScore"></div>
+    <div class="result-level" id="resultLevelText"></div>
+    <div class="result-badge" id="resultBadge"></div>
+    <div class="result-desc" id="resultDesc"></div>
+    <button class="btn-primary" onclick="goToMain()">🚀 ابدأ التعلم الآن</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="main-screen" class="screen">
+  <div class="overlay-backdrop" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🛡️</div>
+      <div><div class="logo-text">الأمن السيبراني</div><div class="logo-sub">أكاديمية تعليمية</div></div>
+    </div>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-level-badge" id="sidebarLevel">مبتدئ</div>
+      <div class="user-progress" id="sidebarProgress">0 من 100 درس مكتمل</div>
+      <div class="mini-progress-bar"><div class="mini-progress-fill" id="sidebarProgressFill" style="width:0%"></div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">القائمة الرئيسية</div>
+      <div class="nav-item active" onclick="showSection('dashboard')" id="nav-dashboard">
+        <span class="nav-icon">🏠</span><span class="nav-label">لوحة التحكم</span>
+      </div>
+      <div class="nav-section-label">المسارات التعليمية</div>
+      <div class="nav-item" onclick="showCourseList('net')" id="nav-net">
+        <span class="nav-icon">🌐</span><span class="nav-label">الشبكات</span>
+        <span class="nav-count" id="nc-net">30</span>
+      </div>
+      <div class="nav-item" onclick="showCourseList('linux')" id="nav-linux">
+        <span class="nav-icon">🐧</span><span class="nav-label">لينكس</span>
+        <span class="nav-count" id="nc-linux">20</span>
+      </div>
+      <div class="nav-item" onclick="showCourseList('cyber')" id="nav-cyber">
+        <span class="nav-icon">🔒</span><span class="nav-label">الأمن السيبراني</span>
+        <span class="nav-count" id="nc-cyber">14</span>
+      </div>
+      <div class="nav-item" onclick="showCourseList('pentest')" id="nav-pentest">
+        <span class="nav-icon">🗺️</span><span class="nav-label">مسارات الأمن السيبراني</span>
+        <span class="nav-count" id="nc-pentest">10</span>
+      </div>
+      <div class="nav-item" onclick="showCourseList('attacks')" id="nav-attacks">
+        <span class="nav-icon">⚔️</span><span class="nav-label">الهجمات السيبرانية</span>
+        <span class="nav-count" id="nc-attacks">7</span>
+      </div>
+      <div class="nav-section-label">أدوات</div>
+      <div class="nav-item" onclick="showSection('notes')" id="nav-notes">
+        <span class="nav-icon">📝</span><span class="nav-label">ملاحظاتي</span>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <div class="topbar">
+      <button class="hamburger" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-title" id="topbarTitle">لوحة التحكم</div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" onclick="retakeQuiz()">🎯 إعادة التقييم</button>
+      </div>
+    </div>
+    <div class="content-area" id="contentArea"></div>
+  </div>
+</div>
+
+<!-- TERM POPUP -->
+<div class="popup-overlay" id="termPopup" onclick="closeTermPopup(event)">
+  <div class="popup">
+    <div class="popup-header">
+      <div class="popup-title" id="popupTitle"></div>
+      <button class="popup-close" onclick="closeTermPopupDirect()">✕</button>
+    </div>
+    <div id="popupBody"></div>
+  </div>
+</div>
+
+<script>
+// =================== DATA ===================
+
+const QUIZ_QUESTIONS = [
+  { q:"ما هي الشبكة (Network)؟", opts:["مجموعة أجهزة متصلة تتشارك البيانات","برنامج لتشغيل الحاسوب","نوع من أنواع الفيروسات","قاعدة بيانات"], ans:0, cat:"net" },
+  { q:"ما هو عنوان IP؟", opts:["عنوان فيزيائي للجهاز","رقم تعريفي للجهاز في الشبكة","اسم الجهاز","نوع من أنواع البروتوكولات"], ans:1, cat:"net" },
+  { q:"ما الفرق بين TCP و UDP؟", opts:["لا فرق بينهما","TCP يضمن وصول البيانات، UDP لا يضمن","UDP أسرع من TCP دائماً ومضمون أيضاً","TCP للإنترنت فقط"], ans:1, cat:"net" },
+  { q:"ما هو الـ DNS؟", opts:["نظام يحول أسماء النطاقات إلى عناوين IP","بروتوكول تشفير البيانات","جدار ناري للحماية","نوع من أنواع الهجمات"], ans:0, cat:"net" },
+  { q:"ما هو الـ Port؟", opts:["منفذ مادي في الحاسوب","رقم يحدد التطبيق أو الخدمة في الجهاز","نوع من الكابلات","عنوان موقع ويب"], ans:1, cat:"net" },
+  { q:"كم عدد طبقات نموذج OSI؟", opts:["4","5","7","10"], ans:2, cat:"net" },
+  { q:"ما هو الـ DHCP؟", opts:["بروتوكول يوزع عناوين IP تلقائياً","بروتوكول تشفير","نوع هجوم","خدمة الويب"], ans:0, cat:"net" },
+  { q:"ما هو Terminal في لينكس؟", opts:["برنامج لتصفح الإنترنت","واجهة نصية للتفاعل مع نظام التشغيل","محرر نصوص","مدير ملفات"], ans:1, cat:"linux" },
+  { q:"ما هو الأمر ls في لينكس؟", opts:["لحذف الملفات","لإدراج محتوى المجلد","لإنشاء ملف","للتنقل بين المجلدات"], ans:1, cat:"linux" },
+  { q:"ما وظيفة الأمر chmod؟", opts:["تغيير اسم الملف","حذف الملف","تغيير صلاحيات الملف","نسخ الملف"], ans:2, cat:"linux" },
+  { q:"ما هو sudo في لينكس؟", opts:["أمر لحذف المستخدم","تنفيذ الأمر بصلاحيات المستخدم الجذر","أمر لإيقاف النظام","بروتوكول شبكي"], ans:1, cat:"linux" },
+  { q:"أين تجد ملفات النظام في لينكس؟", opts:["C:/Windows","My Computer","/etc","/desktop"], ans:2, cat:"linux" },
+  { q:"ما هو الـ Firewall؟", opts:["نوع من الفيروسات","جدار ناري يتحكم في حركة الشبكة","برنامج مكافحة فيروسات","بروتوكول تشفير"], ans:1, cat:"cyber" },
+  { q:"ما هو التشفير (Encryption)؟", opts:["عملية حذف البيانات","تحويل البيانات لصيغة غير مقروءة بدون مفتاح","نسخ البيانات","ضغط البيانات"], ans:1, cat:"cyber" },
+  { q:"ما هو هجوم Phishing؟", opts:["هجوم يُغرق الخوادم بطلبات","هجوم يخترق كلمات المرور بالتجربة","خداع المستخدم للحصول على بياناته","هجوم على الكود البرمجي"], ans:2, cat:"cyber" },
+  { q:"ما هو الـ IDS؟", opts:["نظام كشف التسلل","بروتوكول تشفير","نوع من قواعد البيانات","برنامج جدار ناري"], ans:0, cat:"cyber" },
+  { q:"ما هو هجوم DDoS؟", opts:["إرسال رسائل مزيفة","اختراق كلمة مرور","إغراق الخادم بطلبات ضخمة لإيقافه","سرقة ملفات النظام"], ans:2, cat:"cyber" },
+  { q:"ما هو هدف Penetration Testing؟", opts:["اختراق الأنظمة بشكل غير قانوني","اكتشاف الثغرات قبل المهاجمين لإصلاحها","سرقة البيانات","تعطيل الشبكة"], ans:1, cat:"cyber" },
+];
+
+const TERMS = {
+  "IP": { title:"عنوان IP", what:"رقم فريد يُعرّف كل جهاز على الشبكة", why:"يستخدم لتوجيه البيانات بين الأجهزة بدقة", how:"يتكون من 4 أرقام (IPv4) مفصولة بنقاط مثل 192.168.1.1", example:"مثل عنوان منزلك تماماً — بدونه لا يصل أي طرد", practical:"اذهب إلى CMD واكتب ipconfig لترى عنوان جهازك", security:"المهاجم يحتاج IP الضحية لكثير من الهجمات" },
+  "DNS": { title:"نظام أسماء النطاقات DNS", what:"نظام يترجم الأسماء مثل google.com إلى عناوين IP", why:"لأن الأجهزة تتواصل بالأرقام وليس بالأسماء", how:"يبحث عن الاسم في قاعدة بيانات ضخمة ويُعيد IP المقابل", example:"مثل دليل الهاتف — تبحث بالاسم وتجد الرقم", practical:"اكتب nslookup google.com في CMD لترى كيف يعمل", security:"هجوم DNS Spoofing يزيف هذه الترجمة لتوجيهك لمواقع مزيفة" },
+  "TCP": { title:"بروتوكول TCP", what:"بروتوكول نقل بيانات موثوق يضمن وصول جميع البيانات", why:"يُستخدم عندما تحتاج ضمان وصول البيانات مثل مواقع الويب والبريد", how:"يُرسل البيانات ويطلب تأكيداً من الجهة الأخرى قبل الاستمرار", example:"مثل إرسال رسالة مسجلة — تتأكد من وصولها", practical:"كل موقع تزوره يعمل على TCP عبر HTTP/HTTPS", security:"هجوم SYN Flood يستغل آلية اتصال TCP لإغراق الخادم" },
+  "UDP": { title:"بروتوكول UDP", what:"بروتوكول نقل بيانات سريع لكن بدون ضمان الوصول", why:"يُستخدم للبث المباشر والألعاب حيث السرعة أهم من الدقة", how:"يُرسل البيانات دون انتظار تأكيد", example:"مثل بث إذاعي — لا يُعيد تشغيل ما فاتك", practical:"تطبيقات الفيديو كول والألعاب تستخدم UDP", security:"UDP Flood أحد أساليب هجمات DDoS" },
+  "Port": { title:"المنفذ (Port)", what:"رقم يحدد التطبيق أو الخدمة على الجهاز", why:"يسمح بتشغيل خدمات متعددة على جهاز واحد في نفس الوقت", how:"البيانات ترسل إلى IP:Port معاً — الـ IP للجهاز والـ Port للتطبيق", example:"مثل طوابق البناية — الـ IP هو العنوان والـ Port هو رقم الشقة", practical:"HTTP يستخدم منفذ 80، HTTPS يستخدم 443", security:"فحص المنافذ (Port Scanning) خطوة مهمة في اختبار الاختراق" },
+  "Protocol": { title:"البروتوكول (Protocol)", what:"مجموعة قواعد تحدد كيفية تواصل الأجهزة مع بعض", why:"بدون قواعد موحدة لا تستطيع الأجهزة فهم بعضها", how:"مثل لغة مشتركة — الجهازان يتفقان على نفس البروتوكول", example:"مثل قواعد المرور — الكل يتبع نفس الأنظمة", practical:"HTTP, HTTPS, FTP, SSH, DNS كلها بروتوكولات", security:"فهم البروتوكولات أساسي لفهم الثغرات وكيفية الهجوم والدفاع" },
+  "Firewall": { title:"جدار الحماية (Firewall)", what:"نظام يراقب ويتحكم في حركة الشبكة الواردة والصادرة", why:"لمنع الوصول غير المصرح به وحماية الشبكة", how:"يفحص كل حزمة بيانات ويقرر السماح بها أو حجبها حسب قواعد محددة", example:"مثل حارس الأمن عند مدخل المبنى", practical:"ويندوز لديه Firewall مدمج — ابحث عنه في الإعدادات", security:"أول خط دفاع في أي شبكة — يحجب الهجمات المعروفة" },
+  "Encryption": { title:"التشفير (Encryption)", what:"تحويل البيانات لصيغة غير قابلة للقراءة إلا بمفتاح خاص", why:"لحماية البيانات أثناء النقل أو التخزين", how:"يستخدم خوارزميات رياضية لتشفير البيانات وفك تشفيرها", example:"مثل قفل الرسالة بقفل — فقط من لديه المفتاح يفتحها", practical:"HTTPS يشفر بياناتك مع المواقع — اتصالك الآن مشفر!", security:"التشفير الضعيف من أكثر الثغرات استغلالاً في الهجمات" },
+  "Server": { title:"الخادم (Server)", what:"جهاز يقدم خدمات أو بيانات لأجهزة أخرى على الشبكة", why:"لمركزة الخدمات وتيسير الوصول إليها", how:"يستمع على منافذ محددة ويستجيب لطلبات العملاء", example:"مثل مطعم — يستقبل طلبات ويقدم الخدمة", practical:"موقع الويب يعمل على خادم — الخادم يرد على طلب متصفحك", security:"الخوادم هدف رئيسي للهاجمين لكميّة البيانات التي تحويها" },
+  "HTTP": { title:"بروتوكول HTTP", what:"بروتوكول نقل النص التشعبي — أساس التواصل على الويب", why:"لنقل صفحات الويب من الخادم إلى المتصفح", how:"المتصفح يرسل طلب GET/POST والخادم يرد بالصفحة", example:"كل موقع تزوره يستخدم HTTP أو HTTPS", practical:"HTTP غير مشفر — بياناتك قابلة للاعتراض", security:"HTTP عرضة لهجوم Man-in-the-Middle — استخدم HTTPS دائماً" },
+  "HTTPS": { title:"بروتوكول HTTPS", what:"نسخة مشفرة وآمنة من HTTP باستخدام SSL/TLS", why:"لحماية البيانات من الاعتراض أثناء النقل", how:"يضيف طبقة TLS فوق HTTP لتشفير الاتصال", example:"القفل الأخضر في المتصفح يعني HTTPS", practical:"تأكد دائماً من وجود https:// في عنوان المواقع الحساسة", security:"يحمي من هجمات Man-in-the-Middle وسرقة البيانات" },
+  "MAC": { title:"عنوان MAC", what:"عنوان فيزيائي فريد مثبت على بطاقة الشبكة في الجهاز", why:"يُستخدم للتعرف على الأجهزة داخل الشبكة المحلية", how:"مكون من 6 أزواج من الأرقام الست عشرية مثل AA:BB:CC:DD:EE:FF", example:"مثل رقم الهوية الوطنية — فريد لكل بطاقة شبكة", practical:"اكتب ipconfig /all في CMD لترى عنوان MAC جهازك", security:"MAC Spoofing: تزوير هذا العنوان لتجاوز بعض أنظمة الحماية" },
+  "Router": { title:"الراوتر (Router)", what:"جهاز يوجّه البيانات بين شبكات مختلفة", why:"ليصل جهازك بالإنترنت والشبكات الخارجية", how:"يفحص عناوين IP ويقرر أفضل مسار لإرسال البيانات", example:"مثل موظف البريد — يفرز الرسائل ويوجهها للوجهة الصحيحة", practical:"جهاز الواي فاي في منزلك هو راوتر", security:"الراوتر المهمل بدون تحديثات هدف سهل للاختراق" },
+  "Switch": { title:"السويتش (Switch)", what:"جهاز يربط أجهزة متعددة داخل نفس الشبكة المحلية", why:"لتوصيل الأجهزة معاً بكفاءة", how:"يرسل البيانات مباشرة للجهاز المستهدف فقط", example:"مثل مقسم هاتفي — يوصل المتصلين الصحيحين معاً", practical:"في الشركات توجد سويتشات تربط عشرات الأجهزة", security:"ARP Spoofing يستهدف آلية عمل السويتش لاعتراض البيانات" },
+  "IDS": { title:"نظام كشف التسلل IDS", what:"نظام يراقب الشبكة ويكشف النشاطات المشبوهة", why:"للتحذير المبكر من الهجمات والتسللات", how:"يحلل حركة الشبكة ويقارنها بأنماط الهجمات المعروفة", example:"مثل كاميرات المراقبة — تكشف السلوك غير المعتاد", practical:"يعمل في خلفية الشبكة ويرفع تنبيهات عند الاشتباه", security:"الفرق بينه وبين IPS: IDS يكشف فقط، IPS يكشف ويمنع" },
+  "IPS": { title:"نظام منع التسلل IPS", what:"نظام يكشف الهجمات ويتخذ إجراءات تلقائية لمنعها", why:"للحماية الفورية من الهجمات دون تدخل بشري", how:"مثل IDS لكن يضيف قدرة الحجب والمنع للاتصالات الضارة", example:"مثل حارس يرى الخطر ويوقفه بنفسه", practical:"يُثبّت بين الشبكة الداخلية والإنترنت", security:"أهم من IDS في البيئات الحرجة لأنه يتصرف تلقائياً" },
+  "Hashing": { title:"الهاش (Hashing)", what:"تحويل البيانات إلى قيمة ثابتة الطول غير قابلة للعكس", why:"لحفظ كلمات المرور وتحقق سلامة الملفات", how:"خوارزميات مثل SHA-256 تحول أي نص لبصمة فريدة", example:"مثل بصمة الإصبع — فريدة ولا يمكن إرجاعها للأصل", practical:"كلمات مرورك محفوظة كـ hash وليس نصاً واضحاً", security:"هجوم Rainbow Table يحاول كسر الهاش بجداول محسوبة مسبقاً" },
+};
+
+// =================== COURSES DATA ===================
+
+const COURSES = {
+  net: {
+    name: "الشبكات", icon: "🌐", class: "net",
+    desc: "أساسيات الشبكات من الصفر حتى الاحتراف",
+    lessons: [
+      { id:"n1", title:"ما هي الشبكة؟", icon:"🌐", content: lessonNet1() },
+      { id:"n2", title:"لماذا نحتاج الشبكات؟", icon:"🔗", content: lessonNet2() },
+      { id:"n3", title:"أنواع الشبكات", icon:"🗺️", content: lessonNet3() },
+      { id:"n4", title:"ما هو عنوان IP؟", icon:"📍", content: lessonNet4() },
+      { id:"n5", title:"IPv4 — الإصدار الرابع", icon:"4️⃣", content: lessonNet5() },
+      { id:"n6", title:"IPv6 — الإصدار السادس", icon:"6️⃣", content: lessonNet6() },
+      { id:"n7", title:"الـ IP العام والخاص", icon:"🌍", content: lessonNet7() },
+      { id:"n8", title:"الـ IP الثابت والديناميكي", icon:"🔄", content: lessonNet8() },
+      { id:"n9", title:"عنوان MAC", icon:"🪪", content: lessonNet9() },
+      { id:"n10", title:"الفرق بين MAC و IP", icon:"⚖️", content: lessonNet10() },
+      { id:"n11", title:"DNS — نظام أسماء النطاقات", icon:"📖", content: lessonNet11() },
+      { id:"n12", title:"Gateway — البوابة الافتراضية", icon:"🚪", content: lessonNet12() },
+      { id:"n13", title:"الراوتر", icon:"📡", content: lessonNet13() },
+      { id:"n14", title:"السويتش", icon:"🔀", content: lessonNet14() },
+      { id:"n15", title:"Access Point — نقطة الوصول", icon:"📶", content: lessonNet15() },
+      { id:"n16", title:"المنافذ (Ports)", icon:"🔌", content: lessonNet16() },
+      { id:"n17", title:"البروتوكولات", icon:"📋", content: lessonNet17() },
+      { id:"n18", title:"TCP — الموثوق", icon:"✅", content: lessonNet18() },
+      { id:"n19", title:"UDP — السريع", icon:"⚡", content: lessonNet19() },
+      { id:"n20", title:"HTTP", icon:"🌍", content: lessonNet20() },
+      { id:"n21", title:"HTTPS — الآمن", icon:"🔒", content: lessonNet21() },
+      { id:"n22", title:"DHCP", icon:"🤖", content: lessonNet22() },
+      { id:"n23", title:"NAT", icon:"🔄", content: lessonNet23() },
+      { id:"n24", title:"الحزم (Packets)", icon:"📦", content: lessonNet24() },
+      { id:"n25", title:"كيف تنتقل البيانات؟", icon:"🚀", content: lessonNet25() },
+      { id:"n26", title:"نموذج OSI", icon:"🏗️", content: lessonNet26() },
+      { id:"n27", title:"نموذج TCP/IP", icon:"🗂️", content: lessonNet27() },
+      { id:"n28", title:"كيف يتصل جهازك بالموقع؟", icon:"🌐", content: lessonNet28() },
+      { id:"n29", title:"الشبكات اللاسلكية WiFi", icon:"📶", content: lessonNet29() },
+      { id:"n30", title:"أمان الشبكات — مقدمة", icon:"🛡️", content: lessonNet30() },
+    ]
+  },
+  linux: {
+    name: "لينكس", icon: "🐧", class: "linux",
+    desc: "نظام لينكس من المبادئ حتى إتقان الأوامر",
+    lessons: [
+      { id:"l1", title:"ما هو نظام التشغيل؟", icon:"💻", content: lessonLinux1() },
+      { id:"l2", title:"ما هو لينكس؟", icon:"🐧", content: lessonLinux2() },
+      { id:"l3", title:"لماذا لينكس في الأمن السيبراني؟", icon:"🛡️", content: lessonLinux3() },
+      { id:"l4", title:"ما هو الـ Terminal؟", icon:"⬛", content: lessonLinux4() },
+      { id:"l5", title:"بنية نظام الملفات", icon:"📂", content: lessonLinux5() },
+      { id:"l6", title:"الأمر ls", icon:"📋", content: lessonLinux6() },
+      { id:"l7", title:"الأمر cd", icon:"📁", content: lessonLinux7() },
+      { id:"l8", title:"الأمر pwd", icon:"📍", content: lessonLinux8() },
+      { id:"l9", title:"الأمر mkdir", icon:"📁", content: lessonLinux9() },
+      { id:"l10", title:"الأمر rm", icon:"🗑️", content: lessonLinux10() },
+      { id:"l11", title:"الأمران cp و mv", icon:"📋", content: lessonLinux11() },
+      { id:"l12", title:"الأمر touch", icon:"✨", content: lessonLinux12() },
+      { id:"l13", title:"الأمر cat", icon:"📄", content: lessonLinux13() },
+      { id:"l14", title:"الأمر clear", icon:"🧹", content: lessonLinux14() },
+      { id:"l15", title:"الصلاحيات — chmod", icon:"🔑", content: lessonLinux15() },
+      { id:"l16", title:"العمليات (Processes) — ps", icon:"⚙️", content: lessonLinux16() },
+      { id:"l17", title:"الأمر kill", icon:"🛑", content: lessonLinux17() },
+      { id:"l18", title:"الأمر sudo", icon:"👑", content: lessonLinux18() },
+      { id:"l19", title:"المستخدمون وإدارتهم", icon:"👤", content: lessonLinux19() },
+      { id:"l20", title:"إدارة الحزم", icon:"📦", content: lessonLinux20() },
+    ]
+  },
+  cyber: {
+    name: "الأمن السيبراني", icon: "🔒", class: "cyber",
+    desc: "أساسيات الأمن السيبراني والحماية الرقمية",
+    lessons: [
+      { id:"c1", title:"ما هو الأمن السيبراني؟", icon:"🛡️", content: lessonCyber1() },
+      { id:"c2", title:"التهديد والثغرة والهجوم", icon:"⚠️", content: lessonCyber2() },
+      { id:"c3", title:"جدار الحماية (Firewall)", icon:"🔥", content: lessonCyber3() },
+      { id:"c4", title:"التشفير (Encryption)", icon:"🔐", content: lessonCyber4() },
+      { id:"c5", title:"الهاش (Hashing)", icon:"🔏", content: lessonCyber5() },
+      { id:"c6", title:"المصادقة (Authentication)", icon:"🪪", content: lessonCyber6() },
+      { id:"c7", title:"الخادم والعميل", icon:"🖥️", content: lessonCyber7() },
+      { id:"c8", title:"IDS — كشف التسلل", icon:"👁️", content: lessonCyber8() },
+      { id:"c9", title:"IPS — منع التسلل", icon:"🛡️", content: lessonCyber9() },
+      { id:"c10", title:"المصادقة متعددة العوامل MFA", icon:"🔑", content: lessonCyber10() },
+      { id:"c11", title:"VPN — الشبكة الخاصة الافتراضية", icon:"🔒", content: lessonCyber11() },
+      { id:"c12", title:"CIA Triad — ثالوث الأمن", icon:"⚖️", content: lessonCyber12() },
+      { id:"c13", title:"إدارة الهويات والوصول", icon:"🎫", content: lessonCyber13() },
+      { id:"c14", title:"الاستجابة للحوادث", icon:"🚨", content: lessonCyber14() },
+    ]
+  },
+  pentest: {
+    name: "مسارات الأمن السيبراني", icon: "🗺️", class: "pentest",
+    desc: "اكتشف مسارك المناسب في عالم الأمن السيبراني",
+    lessons: [
+      { id:"p1", title:"مقدمة — ما هو الأمن السيبراني؟", icon:"🛡️", content: lessonPentest1() },
+      { id:"p2", title:"مسار اختبار الاختراق", icon:"🕵️", content: lessonPentest2() },
+      { id:"p3", title:"مسار محلل الأمن السيبراني", icon:"🔎", content: lessonPentest3() },
+      { id:"p4", title:"مسار أمن الشبكات", icon:"🌐", content: lessonPentest4() },
+      { id:"p5", title:"مسار مهندس الأمن السيبراني", icon:"⚙️", content: lessonPentest5() },
+      { id:"p6", title:"مسار الباحث الأمني", icon:"🔬", content: lessonPentest6() },
+      { id:"p7", title:"مسار الاستجابة للحوادث", icon:"🚨", content: lessonPentest7() },
+      { id:"p8", title:"مسار أمن التطبيقات", icon:"📱", content: lessonPentest8() },
+      { id:"p9", title:"مسار أمن السحابة", icon:"☁️", content: lessonPentest9() },
+      { id:"p10", title:"كيف تختار مسارك؟ والفوائد المهنية", icon:"🎯", content: lessonPentest10() },
+    ]
+  },
+  attacks: {
+    name: "الهجمات السيبرانية", icon: "⚔️", class: "attacks",
+    desc: "فهم الهجمات السيبرانية والدفاع عنها",
+    lessons: [
+      { id:"a1", title:"Phishing — التصيد الاحتيالي", icon:"🎣", content: lessonAttack1() },
+      { id:"a2", title:"Malware — البرمجيات الخبيثة", icon:"🦠", content: lessonAttack2() },
+      { id:"a3", title:"الفيروسات (Virus)", icon:"🧬", content: lessonAttack3() },
+      { id:"a4", title:"Brute Force — القوة العمياء", icon:"💪", content: lessonAttack4() },
+      { id:"a5", title:"Man-in-the-Middle", icon:"🕴️", content: lessonAttack5() },
+      { id:"a6", title:"DDoS — هجوم الإغراق", icon:"🌊", content: lessonAttack6() },
+      { id:"a7", title:"Social Engineering", icon:"🎭", content: lessonAttack7() },
+    ]
+  }
+};
+
+// =================== LESSON CONTENT FUNCTIONS ===================
+
+function term(word, key) {
+  return `<span class="term" onclick="showTermPopup('${key||word}')">${word} <span class="term-info-btn">ⓘ</span></span>`;
+}
+
+function infoBox(type, title, content) {
+  return `<div class="info-box ${type}"><div class="ib-title">${title}</div><p>${content}</p></div>`;
+}
+
+function practical(content) {
+  return `<div class="practical-section"><div class="ps-title">🛠️ تطبيق عملي</div>${content}</div>`;
+}
+
+function codeBlock(code) {
+  return `<div class="code-block">${code}</div>`;
+}
+
+function lessonNet1() {
+  return `
+<h3>🌐 ما هي الشبكة؟</h3>
+<p>الشبكة هي مجموعة من الأجهزة المتصلة ببعضها قادرة على تبادل البيانات والموارد. يمكن أن تكون هذه الأجهزة حاسوبات، هواتف، طابعات، أو أي جهاز ذكي آخر.</p>
+${infoBox('green','💡 تعريف بسيط','الشبكة = أجهزة + وسيلة اتصال + قواعد (بروتوكولات) تسمح لها بالتحدث مع بعضها')}
+<h3>📡 مكونات الشبكة الأساسية</h3>
+<ul>
+<li><strong>الأجهزة (Devices):</strong> مثل الحاسوب، الهاتف، الطابعة</li>
+<li><strong>وسيلة الاتصال:</strong> كابلات أو WiFi أو Bluetooth</li>
+<li><strong>بروتوكولات:</strong> قواعد تحكم كيفية تبادل البيانات</li>
+<li><strong>عناوين IP:</strong> تعرّف كل جهاز بشكل فريد</li>
+</ul>
+${practical(`<p>انظر حول منزلك — هاتفك، حاسوبك، والراوتر كلها شبكة. عندما تفتح موقعاً، بياناتك تنتقل من جهازك إلى الراوتر ثم إلى الإنترنت وصولاً للخادم.</p>`)}
+`;
+}
+
+function lessonNet2() {
+  return `
+<h3>🤔 لماذا نحتاج الشبكات؟</h3>
+<p>قبل الشبكات، كان على الناس نقل البيانات يدوياً على وسائط تخزين. الشبكات غيّرت كل شيء:</p>
+<ul>
+<li><strong>مشاركة الموارد:</strong> طابعة واحدة تخدم عشرين موظفاً</li>
+<li><strong>التواصل:</strong> البريد الإلكتروني، تطبيقات المحادثة، مكالمات الفيديو</li>
+<li><strong>الوصول للمعلومات:</strong> الإنترنت = شبكة عالمية ضخمة</li>
+<li><strong>العمل عن بُعد:</strong> ملايين الموظفين يعملون من منازلهم</li>
+<li><strong>الأعمال التجارية:</strong> المتاجر الإلكترونية، البنوك، الحكومات</li>
+</ul>
+${infoBox('blue','📊 بالأرقام','أكثر من 5 مليار شخص متصلون بالإنترنت اليوم — وهو أكبر شبكة في العالم')}
+`;
+}
+
+function lessonNet3() {
+  return `
+<h3>🗺️ أنواع الشبكات</h3>
+<p>تُصنّف الشبكات حسب نطاقها الجغرافي:</p>
+<ul>
+<li><strong>LAN (Local Area Network):</strong> شبكة محلية — منزل، مكتب، مدرسة. محدودة بعشرات أو مئات الأمتار.</li>
+<li><strong>WAN (Wide Area Network):</strong> شبكة واسعة — تربط مدناً ودولاً. الإنترنت هو أكبر WAN.</li>
+<li><strong>MAN (Metropolitan Area Network):</strong> شبكة المدينة — تربط مناطق داخل مدينة واحدة.</li>
+<li><strong>WLAN:</strong> شبكة LAN لاسلكية — WiFi في منزلك.</li>
+<li><strong>PAN (Personal Area Network):</strong> شبكة شخصية — Bluetooth بين هاتفك وسماعاتك.</li>
+</ul>
+${infoBox('purple','🔒 أهمية في الأمن','كل نوع شبكة له تهديدات مختلفة. LAN عرضة للهجمات الداخلية، WAN للهجمات عبر الإنترنت')}
+${practical(`<p>شبكتك المنزلية هي LAN. عندما تتصفح الإنترنت، بياناتك تخرج من الـ LAN عبر الراوتر إلى WAN (الإنترنت).</p>`)}
+`;
+}
+
+function lessonNet4() {
+  return `
+<h3>📍 ما هو عنوان IP؟</h3>
+<p>الـ ${term('IP')} هو اختصار لـ <strong>Internet Protocol Address</strong>، وهو رقم فريد يُعرّف كل جهاز على الشبكة. بدون IP لا يمكن للأجهزة التواصل مع بعضها.</p>
+${infoBox('green','🏠 مشابهة واقعية','عنوان IP مثل عنوان منزلك بالضبط. كما أن البريد لا يصل إلا إذا كتبت العنوان الصحيح، فكذلك البيانات لا تصل إلا إذا عرف المُرسِل عنوان IP الجهاز المستهدف.')}
+<h3>📋 خصائص عنوان IP</h3>
+<ul>
+<li>فريد داخل نفس الشبكة</li>
+<li>يمكن أن يكون ثابتاً (Static) أو متغيراً (Dynamic)</li>
+<li>يوجد له إصداران: IPv4 و IPv6</li>
+<li>يتكون من جزأين: رقم الشبكة ورقم الجهاز</li>
+</ul>
+${practical(`<p>يمكنك رؤية عنوان IP جهازك الآن:</p>
+<ul><li><strong>ويندوز:</strong> اضغط Win+R ثم اكتب cmd ثم اكتب ipconfig</li>
+<li><strong>لينكس/ماك:</strong> افتح Terminal واكتب ip addr أو ifconfig</li></ul>`)}
+`;
+}
+
+function lessonNet5() {
+  return `
+<h3>4️⃣ IPv4 — الإصدار الرابع</h3>
+<p>IPv4 هو أكثر إصدارات ${term('IP','IP')} استخداماً حتى اليوم. يتكون من <strong>32 بت</strong> موزعة على أربعة أرقام مفصولة بنقاط.</p>
+${codeBlock(`مثال: 192.168.1.100
+كل رقم بين 0 و 255
+الشكل: X.X.X.X`)}
+<h3>🔢 الحد الأقصى للعناوين</h3>
+<p>IPv4 يوفر حوالي <strong>4.3 مليار</strong> عنوان فريد. هذا الرقم بدا كبيراً في البداية لكن مع انتشار الإنترنت نفدت العناوين، وهو ما دفع لاختراع IPv6.</p>
+${infoBox('orange','⚠️ مشكلة نفاد IPv4','تقنية NAT ساعدت في حل هذه المشكلة مؤقتاً — سنتعلمها لاحقاً')}
+<h3>📋 فئات IPv4 الشائعة</h3>
+<ul>
+<li><strong>Class A:</strong> 1.0.0.0 — 126.255.255.255 (للشبكات الكبيرة جداً)</li>
+<li><strong>Class B:</strong> 128.0.0.0 — 191.255.255.255 (للشبكات المتوسطة)</li>
+<li><strong>Class C:</strong> 192.0.0.0 — 223.255.255.255 (للشبكات الصغيرة)</li>
+</ul>
+`;
+}
+
+function lessonNet6() {
+  return `
+<h3>6️⃣ IPv6 — الإصدار السادس</h3>
+<p>IPv6 هو الحل لنفاد عناوين IPv4. يتكون من <strong>128 بت</strong> ممثلة بأرقام سداسية عشرية.</p>
+${codeBlock(`مثال: 2001:0db8:85a3:0000:0000:8a2e:0370:7334
+عدد العناوين: 340 تريليون تريليون تريليون عنوان`)}
+<h3>✨ مميزات IPv6</h3>
+<ul>
+<li>عناوين لا تنفد عملياً</li>
+<li>أمان أفضل (IPSec مدمج)</li>
+<li>لا يحتاج NAT</li>
+<li>إعداد تلقائي أسهل</li>
+<li>جودة أفضل للصوت والفيديو</li>
+</ul>
+${infoBox('blue','📈 الوضع الحالي','العالم ينتقل تدريجياً لـ IPv6. معظم الأجهزة الحديثة تدعم الإصدارين معاً')}
+`;
+}
+
+function lessonNet7() {
+  return `
+<h3>🌍 الـ IP العام (Public IP) والخاص (Private IP)</h3>
+<h3>العام (Public IP)</h3>
+<p>العنوان الذي يراه العالم الخارجي. يمنحه لك مزود الإنترنت (ISP). كل منزل أو شركة لها IP عام واحد يظهر للإنترنت.</p>
+<h3>الخاص (Private IP)</h3>
+<p>عناوين تُستخدم داخل الشبكة المحلية فقط ولا تظهر للإنترنت. الراوتر يوزعها على الأجهزة في المنزل.</p>
+${codeBlock(`نطاقات Private IP:
+10.0.0.0 — 10.255.255.255
+172.16.0.0 — 172.31.255.255
+192.168.0.0 — 192.168.255.255`)}
+${infoBox('green','🏠 مثال منزلي','جهازك IP الخاص: 192.168.1.5 | راوترك IP العام: 156.xxx.xxx.xxx — هذا ما يراه مواقع الإنترنت')}
+${practical(`<p>ابحث عن "what is my IP" في جوجل — ستظهر IP العامة لمنزلك. ثم قارنها بنتيجة ipconfig — ستجد أنها مختلفة (تلك هي IP الخاصة).</p>`)}
+`;
+}
+
+function lessonNet8() {
+  return `
+<h3>🔄 الـ IP الثابت (Static) والديناميكي (Dynamic)</h3>
+<h3>Static IP — الثابت</h3>
+<p>عنوان IP يُضبط يدوياً ولا يتغير أبداً. يُستخدم للخوادم والطابعات والأجهزة التي يجب الوصول إليها دائماً.</p>
+<h3>Dynamic IP — الديناميكي</h3>
+<p>يُعيَّن تلقائياً بواسطة خادم ${term('DHCP','DHCP')} ويمكن أن يتغير. معظم أجهزة المنزل تستخدم Dynamic IP.</p>
+${infoBox('blue','⚖️ المقارنة','Static: مستقر، سهل الوصول، أغلى | Dynamic: تلقائي، اقتصادي في العناوين، يتغير')}
+<h3>🔒 الأهمية الأمنية</h3>
+<ul>
+<li>IP الثابت أسهل للاستهداف — المهاجم يعرف أنك دائماً في نفس العنوان</li>
+<li>IP الديناميكي أصعب تتبعاً لكنه يتغير</li>
+<li>VPN يخفي IP الحقيقي خلف IP مختلف</li>
+</ul>
+`;
+}
+
+function lessonNet9() {
+  return `
+<h3>🪪 عنوان MAC</h3>
+<p>الـ ${term('MAC','MAC')} (Media Access Control) هو عنوان فيزيائي فريد مثبّت في بطاقة الشبكة عند التصنيع. لا يتغير (نظرياً) ويستخدم للتعرف على الأجهزة داخل الشبكة المحلية.</p>
+${codeBlock(`شكل عنوان MAC:
+AA:BB:CC:DD:EE:FF
+(6 أزواج من الأرقام الست عشرية)`)}
+<h3>📋 خصائصه</h3>
+<ul>
+<li>فريد لكل بطاقة شبكة في العالم</li>
+<li>لا يعمل خارج الشبكة المحلية</li>
+<li>يمكن "تزويره" برمجياً (MAC Spoofing)</li>
+<li>الأحرف الثلاثة الأولى تحدد الشركة المصنّعة</li>
+</ul>
+${practical(`<p><strong>ويندوز:</strong> ipconfig /all وابحث عن "Physical Address"<br><strong>لينكس:</strong> ip link show أو ifconfig</p>`)}
+`;
+}
+
+function lessonNet10() {
+  return `
+<h3>⚖️ الفرق بين MAC و IP</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0">
+<div class="info-box green"><div class="ib-title">IP Address</div><p>• منطقي (يمكن تغييره)<br>• يعمل في كل مكان<br>• للتوجيه عبر الشبكات<br>• يتغير مع تغيير الشبكة</p></div>
+<div class="info-box blue"><div class="ib-title">MAC Address</div><p>• فيزيائي (ثابت في الجهاز)<br>• يعمل في الشبكة المحلية فقط<br>• لتعريف الجهاز فيزيائياً<br>• لا يتغير مع تغيير الشبكة</p></div>
+</div>
+<h3>🤝 كيف يعملان معاً؟</h3>
+<p>عندما تُرسل بيانات، يستخدم الجهاز بروتوكول ARP لترجمة عنوان IP إلى MAC Address الخاص بالجهاز المستهدف داخل الشبكة المحلية.</p>
+${infoBox('purple','🔒 في الأمن','ARP Spoofing هجوم يزوّر هذه الترجمة لاعتراض البيانات — سنتعلمه في قسم الهجمات')}
+`;
+}
+
+function lessonNet11() {
+  return `
+<h3>📖 DNS — نظام أسماء النطاقات</h3>
+<p>الـ ${term('DNS','DNS')} يحوّل الأسماء المقروءة مثل <strong>google.com</strong> إلى عناوين IP يفهمها الحاسوب. بدونه كنا نحتاج حفظ أرقام IP لكل موقع!</p>
+<h3>⚙️ كيف يعمل؟</h3>
+<div class="step-flow">
+<div class="step-item"><div class="step-num">1</div><div class="step-body"><div class="step-title">الطلب</div><div class="step-desc">تكتب google.com في المتصفح</div></div></div>
+<div class="step-item"><div class="step-num">2</div><div class="step-body"><div class="step-title">البحث المحلي</div><div class="step-desc">جهازك يبحث في الـ Cache المحلي أولاً</div></div></div>
+<div class="step-item"><div class="step-num">3</div><div class="step-body"><div class="step-title">سؤال DNS Server</div><div class="step-desc">إذا لم يجد، يسأل خادم DNS (عادة خادم مزود الإنترنت)</div></div></div>
+<div class="step-item"><div class="step-num">4</div><div class="step-body"><div class="step-title">الإجابة</div><div class="step-desc">DNS يُرجع عنوان IP مثل 142.250.185.46</div></div></div>
+<div class="step-item"><div class="step-num">5</div><div class="step-body"><div class="step-title">الاتصال</div><div class="step-desc">جهازك يتصل بالخادم باستخدام IP الذي حصل عليه</div></div></div>
+</div>
+${infoBox('red','🔒 هجمات DNS','DNS Spoofing/Poisoning: يزوّر إجابة DNS لتوجيهك لموقع مزيف!')}
+${practical(`<p><strong>ويندوز:</strong> افتح CMD واكتب: nslookup google.com<br>ستظهر لك عنوان IP الذي يقابل google.com</p>`)}
+`;
+}
+
+function lessonNet12() {
+  return `
+<h3>🚪 Gateway — البوابة الافتراضية</h3>
+<p>الـ Gateway (البوابة الافتراضية) هو عنوان الجهاز الذي يعمل كمخرج من شبكتك المحلية إلى الشبكات الخارجية. في المنازل عادة يكون هو عنوان الراوتر.</p>
+${infoBox('green','🏠 مثال','شبكتك: 192.168.1.0 | جهازك: 192.168.1.5 | Gateway (الراوتر): 192.168.1.1')}
+<h3>📬 كيف يعمل؟</h3>
+<p>عندما تُرسل بيانات لجهاز خارج شبكتك، جهازك لا يعرف كيف يصله مباشرة. فيرسل البيانات للـ Gateway الذي يتولى إيصالها للوجهة الصحيحة.</p>
+${practical(`<p>اكتب ipconfig في CMD وابحث عن "Default Gateway" — هذا عنوان راوترك. يمكنك فتحه في المتصفح للوصول لإعداداته!</p>`)}
+`;
+}
+
+function lessonNet13() {
+  return `
+<h3>📡 الراوتر (Router)</h3>
+<p>الـ ${term('Router','Router')} هو جهاز يربط شبكات مختلفة ويوجّه البيانات بينها. هو جهاز الواي فاي في منزلك الذي يربطك بالإنترنت.</p>
+<h3>🔧 وظائف الراوتر</h3>
+<ul>
+<li>توجيه البيانات بين الشبكة المحلية والإنترنت</li>
+<li>توزيع عناوين IP على الأجهزة (عبر DHCP)</li>
+<li>حماية الشبكة (Firewall بسيط)</li>
+<li>NAT: تحويل IP الخاص إلى IP عام</li>
+<li>WiFi: بث الشبكة اللاسلكية</li>
+</ul>
+${infoBox('red','⚠️ أمان الراوتر','راوترك المنزلي هدف شائع للاختراق! غيّر كلمة السر الافتراضية وحدّثه دائماً')}
+${practical(`<p>افتح المتصفح وادخل على 192.168.1.1 (أو 192.168.0.1) — ستصل لواجهة إدارة راوترك</p>`)}
+`;
+}
+
+function lessonNet14() {
+  return `
+<h3>🔀 السويتش (Switch)</h3>
+<p>الـ ${term('Switch','Switch')} جهاز يربط أجهزة متعددة داخل نفس الشبكة المحلية. يختلف عن الهاب (Hub) لأنه ذكي — يُرسل البيانات للجهاز المقصود فقط وليس لجميع الأجهزة.</p>
+<h3>⚖️ Switch vs Hub</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0">
+<div class="info-box green"><div class="ib-title">Switch (ذكي)</div><p>يرسل البيانات للجهاز المستهدف فقط. أسرع، أكثر أماناً وكفاءة.</p></div>
+<div class="info-box orange"><div class="ib-title">Hub (قديم)</div><p>يبث البيانات لجميع الأجهزة. بطيء، غير آمن. نادر اليوم.</p></div>
+</div>
+${infoBox('purple','🔒 في الأمن','ARP Spoofing يمكن استخدامه لجعل السويتش يتصرف كـ Hub وبثّ البيانات للمهاجم')}
+`;
+}
+
+function lessonNet15() {
+  return `
+<h3>📶 Access Point — نقطة الوصول</h3>
+<p>نقطة الوصول هي الجهاز الذي يُصدر إشارة WiFi ويسمح للأجهزة اللاسلكية بالاتصال بالشبكة السلكية. راوترك المنزلي يحتوي على Access Point مدمج.</p>
+<h3>📋 أنواع WiFi (IEEE 802.11)</h3>
+<ul>
+<li><strong>802.11b/g:</strong> قديم، بطيء، 2.4GHz</li>
+<li><strong>802.11n:</strong> أسرع، يدعم 2.4 و 5GHz</li>
+<li><strong>802.11ac (WiFi 5):</strong> سريع جداً، 5GHz</li>
+<li><strong>802.11ax (WiFi 6):</strong> الأحدث، كفاءة عالية</li>
+</ul>
+${infoBox('red','⚠️ أمان WiFi','الشبكات العامة خطرة! المهاجم يمكن أن ينشئ شبكة WiFi مزيفة (Evil Twin) بنفس اسم شبكة حقيقية')}
+`;
+}
+
+function lessonNet16() {
+  return `
+<h3>🔌 المنافذ (Ports)</h3>
+<p>الـ ${term('Port','Port')} رقم بين 0 و 65535 يحدد التطبيق أو الخدمة المعيّنة على جهاز ما. البيانات تُرسل إلى IP:Port معاً.</p>
+${infoBox('green','🏠 مثال','IP = عنوان المبنى | Port = رقم الشقة. الطرد يصل للمبنى (IP) ثم للشقة الصحيحة (Port)')}
+<h3>📋 المنافذ الشائعة</h3>
+${codeBlock(`HTTP    = Port 80
+HTTPS   = Port 443
+FTP     = Port 21
+SSH     = Port 22
+DNS     = Port 53
+SMTP    = Port 25  (البريد)
+RDP     = Port 3389 (سطح المكتب عن بعد)`)}
+<h3>🔢 تصنيف المنافذ</h3>
+<ul>
+<li><strong>Well-Known (0-1023):</strong> محجوزة للخدمات المعروفة</li>
+<li><strong>Registered (1024-49151):</strong> للتطبيقات المسجلة</li>
+<li><strong>Dynamic (49152-65535):</strong> للاستخدام المؤقت</li>
+</ul>
+${infoBox('red','🔒 في الأمن','Port Scanning: المهاجم يفحص المنافذ المفتوحة لمعرفة الخدمات الموجودة وإيجاد ثغرات')}
+${practical(`<p><strong>ويندوز:</strong> اكتب في CMD: netstat -an | لرؤية المنافذ المفتوحة على جهازك</p>`)}
+`;
+}
+
+function lessonNet17() {
+  return `
+<h3>📋 البروتوكولات (Protocols)</h3>
+<p>الـ ${term('Protocol','Protocol')} مجموعة قواعد وإجراءات تحدد كيفية تواصل الأجهزة مع بعضها. بدون بروتوكولات مشتركة، لا تستطيع الأجهزة فهم بعضها.</p>
+${infoBox('blue','🤝 مشابهة','البروتوكول مثل اللغة — لكي يتفاهم شخصان يجب أن يتحدثا نفس اللغة بنفس القواعد')}
+<h3>📋 أهم البروتوكولات</h3>
+<ul>
+<li><strong>HTTP/HTTPS:</strong> تصفح الويب</li>
+<li><strong>FTP:</strong> نقل الملفات</li>
+<li><strong>SSH:</strong> الاتصال الآمن بالخوادم</li>
+<li><strong>SMTP/IMAP/POP3:</strong> البريد الإلكتروني</li>
+<li><strong>DNS:</strong> ترجمة الأسماء إلى IP</li>
+<li><strong>DHCP:</strong> توزيع عناوين IP</li>
+<li><strong>TCP/UDP/IP:</strong> بروتوكولات النقل الأساسية</li>
+</ul>
+`;
+}
+
+function lessonNet18() {
+  return `
+<h3>✅ TCP — بروتوكول التحكم بالنقل</h3>
+<p>الـ ${term('TCP','TCP')} هو بروتوكول نقل موثوق يضمن وصول جميع البيانات بالترتيب الصحيح. يُستخدم حيث الدقة أهم من السرعة.</p>
+<h3>🤝 المصافحة الثلاثية (Three-Way Handshake)</h3>
+<div class="step-flow">
+<div class="step-item"><div class="step-num">1</div><div class="step-body"><div class="step-title">SYN</div><div class="step-desc">الجهاز A يقول: "هل أنت هناك؟"</div></div></div>
+<div class="step-item"><div class="step-num">2</div><div class="step-body"><div class="step-title">SYN-ACK</div><div class="step-desc">الجهاز B يرد: "نعم أنا هنا، وأنت؟"</div></div></div>
+<div class="step-item"><div class="step-num">3</div><div class="step-body"><div class="step-title">ACK</div><div class="step-desc">الجهاز A: "ممتاز، نبدأ التحدث!"</div></div></div>
+</div>
+<h3>✅ استخدامات TCP</h3>
+<ul>
+<li>تصفح المواقع (HTTP/HTTPS)</li>
+<li>البريد الإلكتروني</li>
+<li>نقل الملفات (FTP)</li>
+<li>الاتصال الآمن (SSH)</li>
+</ul>
+${infoBox('red','⚠️ SYN Flood Attack','المهاجم يُرسل آلاف طلبات SYN دون إتمام الاتصال — يُغرق الخادم حتى يتوقف')}
+`;
+}
+
+function lessonNet19() {
+  return `
+<h3>⚡ UDP — بروتوكول مخطط البيانات</h3>
+<p>الـ ${term('UDP','UDP')} بروتوكول سريع لا يضمن وصول البيانات. يُرسل دون انتظار تأكيد، مما يجعله أسرع لكن أقل موثوقية.</p>
+<h3>⚖️ TCP مقابل UDP</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0">
+<div class="info-box green"><div class="ib-title">TCP</div><p>موثوق ✅<br>مرتب ✅<br>أبطأ<br>للمواقع والبريد</p></div>
+<div class="info-box blue"><div class="ib-title">UDP</div><p>غير مضمون<br>غير مرتب<br>أسرع ⚡<br>للبث والألعاب</p></div>
+</div>
+<h3>🎮 استخدامات UDP</h3>
+<ul>
+<li>بث الفيديو المباشر (YouTube Live, Netflix)</li>
+<li>ألعاب الإنترنت (تأخير الثانية بثانية مكلف)</li>
+<li>مكالمات الفيديو (Zoom, Teams)</li>
+<li>DNS (استعلامات سريعة)</li>
+</ul>
+${infoBox('red','⚠️ UDP Flood','أحد أساليب DDoS — إرسال ملايين حزم UDP لإغراق الخادم')}
+`;
+}
+
+function lessonNet20() {
+  return `
+<h3>🌍 HTTP — بروتوكول نقل النص التشعبي</h3>
+<p>الـ ${term('HTTP','HTTP')} هو البروتوكول الأساسي للتواصل على شبكة الويب. يعمل على نموذج طلب-استجابة (Request-Response) بين المتصفح والخادم.</p>
+<h3>📨 طلبات HTTP الأساسية</h3>
+${codeBlock(`GET    — اطلب صفحة/بيانات
+POST   — أرسل بيانات للخادم (تسجيل، نماذج)
+PUT    — حدّث بيانات موجودة
+DELETE — احذف بيانات`)}
+<h3>📊 رموز الاستجابة</h3>
+${codeBlock(`200 — OK (نجح الطلب)
+301 — Redirect (تحويل)
+404 — Not Found (لم يُوجد)
+500 — Server Error (خطأ في الخادم)
+403 — Forbidden (ممنوع)`)}
+${infoBox('red','⚠️ مشكلة HTTP','HTTP غير مشفر! أي شخص على نفس الشبكة يمكنه رؤية بياناتك. استخدم HTTPS دائماً')}
+`;
+}
+
+function lessonNet21() {
+  return `
+<h3>🔒 HTTPS — النسخة الآمنة</h3>
+<p>الـ ${term('HTTPS','HTTPS')} هو HTTP مع طبقة TLS (Transport Layer Security) للتشفير. يضمن أن بياناتك بين المتصفح والخادم مشفرة وآمنة.</p>
+<h3>🔐 كيف يعمل TLS؟</h3>
+<div class="step-flow">
+<div class="step-item"><div class="step-num">1</div><div class="step-body"><div class="step-title">الاتصال</div><div class="step-desc">متصفحك يتصل بالخادم</div></div></div>
+<div class="step-item"><div class="step-num">2</div><div class="step-body"><div class="step-title">الشهادة الرقمية</div><div class="step-desc">الخادم يُرسل شهادة SSL لإثبات هويته</div></div></div>
+<div class="step-item"><div class="step-num">3</div><div class="step-body"><div class="step-title">تبادل المفاتيح</div><div class="step-desc">يتفقان على مفتاح تشفير سري</div></div></div>
+<div class="step-item"><div class="step-num">4</div><div class="step-body"><div class="step-title">التشفير</div><div class="step-desc">جميع البيانات تُشفَّر بالمفتاح</div></div></div>
+</div>
+${practical(`<p>أي موقع تدخله بـ https:// وتجد قفلاً أخضر في المتصفح — اتصالك مشفر. انقر على القفل لرؤية تفاصيل الشهادة.</p>`)}
+`;
+}
+
+function lessonNet22() {
+  return `
+<h3>🤖 DHCP — بروتوكول إعداد المضيف الديناميكي</h3>
+<p>الـ ${term('DHCP','DHCP')} خادم يوزع عناوين IP تلقائياً على الأجهزة عند اتصالها بالشبكة. بدونه يجب إعداد IP كل جهاز يدوياً.</p>
+<h3>⚙️ عملية DHCP (DORA)</h3>
+<div class="step-flow">
+<div class="step-item"><div class="step-num">D</div><div class="step-body"><div class="step-title">Discover</div><div class="step-desc">الجهاز: "هل يوجد خادم DHCP؟" (بث لكل الشبكة)</div></div></div>
+<div class="step-item"><div class="step-num">O</div><div class="step-body"><div class="step-title">Offer</div><div class="step-desc">خادم DHCP: "نعم، خذ هذا العنوان: 192.168.1.10"</div></div></div>
+<div class="step-item"><div class="step-num">R</div><div class="step-body"><div class="step-title">Request</div><div class="step-desc">الجهاز: "قبلت! أريد هذا العنوان"</div></div></div>
+<div class="step-item"><div class="step-num">A</div><div class="step-body"><div class="step-title">Acknowledge</div><div class="step-desc">خادم DHCP: "تمام! العنوان لك لمدة 24 ساعة"</div></div></div>
+</div>
+${infoBox('red','⚠️ DHCP Starvation','هجوم يطلب فيه المهاجم آلاف عناوين IP حتى تنفد، ثم ينصّب خادم DHCP مزيف!')}
+`;
+}
+
+function lessonNet23() {
+  return `
+<h3>🔄 NAT — ترجمة عناوين الشبكة</h3>
+<p>NAT (Network Address Translation) تقنية يستخدمها الراوتر لترجمة عناوين IP الخاصة إلى IP عام واحد عند الخروج للإنترنت.</p>
+${infoBox('green','🏠 مثال','منزلك به 5 أجهزة كل له IP خاص مختلف — لكنها كلها تظهر للإنترنت بنفس الـ IP العام الخاص بك!')}
+<h3>💡 لماذا نستخدمها؟</h3>
+<ul>
+<li>حل نفاد عناوين IPv4</li>
+<li>أمان إضافي — الأجهزة الداخلية مخفية</li>
+<li>جميع أجهزة المنزل تشترك في IP عام واحد</li>
+</ul>
+${codeBlock(`مثال:
+192.168.1.5 (PC) → Router NAT → 156.x.x.x (IP عام)
+192.168.1.6 (Phone) → Router NAT → 156.x.x.x (نفس IP العام!)
+كل جهاز يُستخدم Port مختلف للتمييز`)}
+`;
+}
+
+function lessonNet24() {
+  return `
+<h3>📦 الحزم (Packets)</h3>
+<p>البيانات لا تُرسل كملف كامل، بل تُقسّم إلى أجزاء صغيرة تُسمى <strong>حزماً (Packets)</strong>. كل حزمة تسلك طريقها للوجهة بشكل مستقل.</p>
+<h3>📋 مكونات الحزمة</h3>
+<ul>
+<li><strong>Header (الرأس):</strong> معلومات المصدر والوجهة ورقم الحزمة</li>
+<li><strong>Payload (البيانات):</strong> الجزء الفعلي من المعلومات</li>
+<li><strong>Trailer (الذيل):</strong> للتحقق من سلامة البيانات</li>
+</ul>
+${infoBox('blue','📮 مشابهة','مثل إرسال كتاب ضخم عبر البريد — تقسّمه على عشرات الرسائل، كل رسالة لها رقمها. عند الوصول تُجمّع بالترتيب.')}
+<h3>🔒 في الأمن</h3>
+<p>تحليل الحزم (Packet Analysis) باستخدام أدوات مثل Wireshark يسمح برؤية البيانات المنقولة — لهذا التشفير ضروري!</p>
+`;
+}
+
+function lessonNet25() {
+  return `
+<h3>🚀 كيف تنتقل البيانات؟</h3>
+<p>رحلة البيانات من جهازك لوجهتها تمر بمراحل متعددة:</p>
+<div class="step-flow">
+<div class="step-item"><div class="step-num">1</div><div class="step-body"><div class="step-title">التقسيم</div><div class="step-desc">البيانات تُقسَّم لحزم صغيرة</div></div></div>
+<div class="step-item"><div class="step-num">2</div><div class="step-body"><div class="step-title">الترميز</div><div class="step-desc">تُحوَّل لإشارات كهربائية أو ضوئية أو لاسلكية</div></div></div>
+<div class="step-item"><div class="step-num">3</div><div class="step-body"><div class="step-title">التوجيه</div><div class="step-desc">الراوترات تحدد أفضل مسار للوجهة</div></div></div>
+<div class="step-item"><div class="step-num">4</div><div class="step-body"><div class="step-title">الإعادة التجميع</div><div class="step-desc">الحزم تُجمَّع بالترتيب عند الوصول</div></div></div>
+<div class="step-item"><div class="step-num">5</div><div class="step-body"><div class="step-title">التفسير</div><div class="step-desc">التطبيق يقرأ البيانات ويعرضها</div></div></div>
+</div>
+${practical(`<p>استخدم أمر tracert google.com في CMD (ويندوز) أو traceroute في لينكس لترى كل الراوترات التي تمر بها حزمك!</p>`)}
+`;
+}
+
+function lessonNet26() {
+  return `
+<h3>🏗️ نموذج OSI</h3>
+<p>نموذج OSI (Open Systems Interconnection) يقسّم عملية الاتصال الشبكي لـ 7 طبقات، كل طبقة مسؤولة عن وظيفة محددة.</p>
+<ul style="list-style:none;padding:0">
+<li style="padding:8px 0;border-bottom:1px solid var(--border)"><span style="color:var(--green);font-weight:700">7. التطبيق (Application)</span> — HTTP, DNS, SMTP, FTP</li>
+<li style="padding:8px 0;border-bottom:1px solid var(--border)"><span style="color:var(--blue);font-weight:700">6. العرض (Presentation)</span> — التشفير، الضغط، ترميز البيانات</li>
+<li style="padding:8px 0;border-bottom:1px solid var(--border)"><span style="color:var(--purple);font-weight:700">5. الجلسة (Session)</span> — إنشاء وإدارة الجلسات</li>
+<li style="padding:8px 0;border-bottom:1px solid var(--border)"><span style="color:var(--orange);font-weight:700">4. النقل (Transport)</span> — TCP, UDP، المنافذ</li>
+<li style="padding:8px 0;border-bottom:1px solid var(--border)"><span style="color:var(--red);font-weight:700">3. الشبكة (Network)</span> — IP، التوجيه، الراوترات</li>
+<li style="padding:8px 0;border-bottom:1px solid var(--border)"><span style="color:var(--yellow);font-weight:700">2. البيانات (Data Link)</span> — MAC، السويتشات، Ethernet</li>
+<li style="padding:8px 0"><span style="color:var(--text);font-weight:700">1. الفيزيائية (Physical)</span> — الكابلات، الإشارات، الـ WiFi</li>
+</ul>
+${infoBox('green','💡 حيلة الحفظ','Please Do Not Throw Sausage Pizza Away (P=Physical, D=Data, N=Network, T=Transport, S=Session, P=Presentation, A=Application)')}
+`;
+}
+
+function lessonNet27() {
+  return `
+<h3>🗂️ نموذج TCP/IP</h3>
+<p>نموذج أبسط وأكثر عملية من OSI. يُستخدم فعلياً في الإنترنت ويتكون من 4 طبقات.</p>
+<ul style="list-style:none;padding:0">
+<li style="padding:12px 0;border-bottom:1px solid var(--border)"><span style="color:var(--green);font-weight:700;font-size:16px">4. التطبيق</span><br><span style="color:var(--text2);font-size:13px">HTTP, HTTPS, DNS, FTP, SMTP — طبقات OSI 5+6+7</span></li>
+<li style="padding:12px 0;border-bottom:1px solid var(--border)"><span style="color:var(--blue);font-weight:700;font-size:16px">3. النقل</span><br><span style="color:var(--text2);font-size:13px">TCP, UDP — طبقة 4 في OSI</span></li>
+<li style="padding:12px 0;border-bottom:1px solid var(--border)"><span style="color:var(--purple);font-weight:700;font-size:16px">2. الإنترنت</span><br><span style="color:var(--text2);font-size:13px">IP, ICMP, ARP — طبقة 3 في OSI</span></li>
+<li style="padding:12px 0"><span style="color:var(--orange);font-weight:700;font-size:16px">1. الوصول للشبكة</span><br><span style="color:var(--text2);font-size:13px">Ethernet, WiFi, MAC — طبقات 1+2 في OSI</span></li>
+</ul>
+${infoBox('blue','⚖️ OSI vs TCP/IP','OSI للتعليم والفهم النظري. TCP/IP للتطبيق الفعلي. كلاهما مهم في الأمن السيبراني')}
+`;
+}
+
+function lessonNet28() {
+  return `
+<h3>🌐 كيف يتصل جهازك بموقع ويب؟ — خطوة بخطوة</h3>
+<p>لنتبع رحلة كاملة عند كتابة <strong>www.google.com</strong> في متصفحك:</p>
+<div class="step-flow">
+<div class="step-item"><div class="step-num">1</div><div class="step-body"><div class="step-title">الكتابة في المتصفح</div><div class="step-desc">تكتب www.google.com — المتصفح يعرف أنه يحتاج عنوان IP</div></div></div>
+<div class="step-item"><div class="step-num">2</div><div class="step-body"><div class="step-title">فحص الـ Cache</div><div class="step-desc">يبحث في الـ DNS Cache المحلي أولاً — هل زرت google.com من قبل؟</div></div></div>
+<div class="step-item"><div class="step-num">3</div><div class="step-body"><div class="step-title">استعلام DNS</div><div class="step-desc">يسأل خادم DNS: "ما عنوان IP لـ google.com؟" — الجواب: 142.250.x.x</div></div></div>
+<div class="step-item"><div class="step-num">4</div><div class="step-body"><div class="step-title">TCP Handshake</div><div class="step-desc">جهازك يتصل بالخادم عبر TCP على منفذ 443 (HTTPS) — مصافحة ثلاثية</div></div></div>
+<div class="step-item"><div class="step-num">5</div><div class="step-body"><div class="step-title">TLS Handshake</div><div class="step-desc">تبادل مفاتيح التشفير — الاتصال يصبح مشفراً</div></div></div>
+<div class="step-item"><div class="step-num">6</div><div class="step-body"><div class="step-title">طلب HTTP</div><div class="step-desc">المتصفح: "GET / HTTP/1.1" — أطلب الصفحة الرئيسية</div></div></div>
+<div class="step-item"><div class="step-num">7</div><div class="step-body"><div class="step-title">الاستجابة</div><div class="step-desc">الخادم يُرسل الصفحة (HTML, CSS, JavaScript)</div></div></div>
+<div class="step-item"><div class="step-num">8</div><div class="step-body"><div class="step-title">العرض</div><div class="step-desc">المتصفح يُفسّر الكود ويعرض الصفحة أمامك</div></div></div>
+</div>
+`;
+}
+
+function lessonNet29() {
+  return `
+<h3>📶 الشبكات اللاسلكية WiFi</h3>
+<p>الواي فاي يستخدم موجات الراديو لنقل البيانات. يعمل على ترددات 2.4GHz و 5GHz.</p>
+<h3>🔐 بروتوكولات أمان WiFi</h3>
+<ul>
+<li><strong>WEP:</strong> قديم وضعيف جداً — تُجنّبه</li>
+<li><strong>WPA:</strong> أفضل من WEP لكن فيه ثغرات</li>
+<li><strong>WPA2:</strong> الأكثر انتشاراً — جيد مع كلمة مرور قوية</li>
+<li><strong>WPA3:</strong> الأحدث والأكثر أماناً</li>
+</ul>
+${infoBox('red','⚠️ تحذير','الشبكات العامة المفتوحة خطيرة! يمكن للمهاجم اعتراض بياناتك. استخدم VPN على الشبكات العامة دائماً')}
+`;
+}
+
+function lessonNet30() {
+  return `
+<h3>🛡️ أمان الشبكات — مقدمة</h3>
+<p>الشبكات هي ساحة المعركة الأولى في الأمن السيبراني. فهم الشبكات هو الأساس لفهم الهجمات والدفاع.</p>
+<h3>🎯 تهديدات الشبكات الشائعة</h3>
+<ul>
+<li><strong>Man-in-the-Middle:</strong> اعتراض الاتصالات</li>
+<li><strong>DDoS:</strong> إغراق الشبكة بطلبات</li>
+<li><strong>Port Scanning:</strong> كشف الخدمات المفتوحة</li>
+<li><strong>DNS Spoofing:</strong> تزوير ترجمة الأسماء</li>
+<li><strong>ARP Spoofing:</strong> تزوير ترجمة IP إلى MAC</li>
+</ul>
+<h3>🛡️ الحماية الأساسية</h3>
+<ul>
+<li>استخدام HTTPS دائماً</li>
+<li>تغيير كلمات مرور الأجهزة الافتراضية</li>
+<li>تحديث الراوتر والأجهزة</li>
+<li>استخدام VPN على الشبكات العامة</li>
+<li>Firewall نشط</li>
+</ul>
+${infoBox('green','🎓 الخلاصة','الآن أنت تفهم الشبكات من الأساس. هذا المعرفة ستجعلك تفهم الهجمات والدفاع بشكل أعمق في الدروس القادمة.')}
+`;
+}
+
+// LINUX LESSONS
+function lessonLinux1() {
+  return `
+<h3>💻 ما هو نظام التشغيل؟</h3>
+<p>نظام التشغيل (OS) هو البرنامج الأساسي الذي يتحكم في الجهاز ويجعله قابلاً للاستخدام. يعمل كوسيط بين المستخدم والجهاز.</p>
+<h3>🎯 وظائف نظام التشغيل</h3>
+<ul>
+<li>إدارة الذاكرة (RAM)</li>
+<li>إدارة المعالج (CPU)</li>
+<li>إدارة الملفات والمجلدات</li>
+<li>إدارة الأجهزة (Drivers)</li>
+<li>إدارة المستخدمين والصلاحيات</li>
+<li>توفير واجهة للمستخدم</li>
+</ul>
+${infoBox('blue','🖥️ أشهر أنظمة التشغيل','Windows — macOS — Linux — Android — iOS')}
+`;
+}
+
+function lessonLinux2() {
+  return `
+<h3>🐧 ما هو لينكس؟</h3>
+<p>لينكس نظام تشغيل مفتوح المصدر (Open Source) ومجاني، أنشأه <strong>لينوس تورفالدس</strong> عام 1991. يعمل على مبادئ أنظمة Unix.</p>
+<h3>📋 توزيعات لينكس الشهيرة</h3>
+<ul>
+<li><strong>Ubuntu:</strong> الأكثر انتشاراً للمبتدئين</li>
+<li><strong>Kali Linux:</strong> مخصص للأمن السيبراني واختبار الاختراق</li>
+<li><strong>Debian:</strong> مستقر وموثوق، أساس لكثير من التوزيعات</li>
+<li><strong>Arch Linux:</strong> للمتقدمين الراغبين في التخصيص الكامل</li>
+<li><strong>CentOS/Rocky:</strong> للخوادم والشركات</li>
+</ul>
+${infoBox('green','✅ لينكس مجاني','يمكن تحميل أي توزيعة مجاناً واستخدامها لأي غرض!')}
+`;
+}
+
+function lessonLinux3() {
+  return `
+<h3>🛡️ لماذا لينكس في الأمن السيبراني؟</h3>
+<ul>
+<li><strong>مفتوح المصدر:</strong> يمكن فهم كيفية عمله بالكامل</li>
+<li><strong>مرن وقابل للتخصيص:</strong> يمكن تعديله لأي غرض</li>
+<li><strong>الأدوات:</strong> معظم أدوات الأمن السيبراني تعمل على لينكس</li>
+<li><strong>الخوادم:</strong> أكثر من 96% من خوادم الإنترنت تعمل بلينكس</li>
+<li><strong>Kali Linux:</strong> توزيعة مخصصة تحتوي مئات أدوات الأمن</li>
+<li><strong>السيطرة الكاملة:</strong> Terminal يتيح تحكماً لا يوفره Windows</li>
+</ul>
+${infoBox('purple','💡 حقيقة مهمة','إتقان لينكس ضرورة لأي متخصص في الأمن السيبراني أو اختبار الاختراق')}
+`;
+}
+
+function lessonLinux4() {
+  return `
+<h3>⬛ ما هو الـ Terminal؟</h3>
+<p>الـ Terminal (أو Command Line) واجهة نصية تسمح بإدخال أوامر نصية للتفاعل مع نظام التشغيل. أقوى وأسرع بكثير من الواجهة الرسومية.</p>
+${infoBox('green','💡 لماذا Terminal؟','يتيح التحكم الكامل في النظام. المهام التي تأخذ دقائق بالنقر والسحب تتم بثوانٍ بسطر واحد')}
+<h3>🖥️ فتح Terminal في لينكس</h3>
+<ul>
+<li><strong>Ubuntu:</strong> Ctrl + Alt + T</li>
+<li><strong>Kali Linux:</strong> النقر على أيقونة Terminal</li>
+<li><strong>أي توزيعة:</strong> ابحث عن "Terminal" في القائمة</li>
+</ul>
+<h3>📋 شكل موجه الأوامر (Prompt)</h3>
+${codeBlock(`username@hostname:~$ 
+username = اسم المستخدم
+hostname = اسم الجهاز
+~ = أنت في المجلد الشخصي (Home)
+$ = مستخدم عادي | # = مستخدم جذر (root)`)}
+`;
+}
+
+function lessonLinux5() {
+  return `
+<h3>📂 بنية نظام الملفات في لينكس</h3>
+<p>لينكس له بنية ملفات هرمية تبدأ من / (الجذر):</p>
+${codeBlock(`/
+├── /home       — مجلدات المستخدمين
+├── /etc        — ملفات إعدادات النظام
+├── /var        — ملفات متغيرة (logs, databases)
+├── /usr        — برامج المستخدم
+├── /bin        — أوامر النظام الأساسية
+├── /tmp        — ملفات مؤقتة
+├── /root       — مجلد المستخدم الجذر
+├── /dev        — ملفات الأجهزة
+└── /proc       — معلومات النظام الحية`)}
+<h3>🔑 المجلدات المهمة في الأمن</h3>
+<ul>
+<li><strong>/etc/passwd:</strong> معلومات المستخدمين</li>
+<li><strong>/etc/shadow:</strong> كلمات المرور المشفرة</li>
+<li><strong>/var/log:</strong> سجلات النظام</li>
+<li><strong>/tmp:</strong> المهاجمون يستخدمونه لتخزين ملفاتهم مؤقتاً</li>
+</ul>
+`;
+}
+
+function linuxCmd(cmd, desc, example, output) {
+  return `
+<h3>📋 الأمر ${cmd}</h3>
+<p>${desc}</p>
+<h3>🔧 الاستخدام</h3>
+${codeBlock(example)}
+${output ? `<h3>📤 مثال على الإخراج</h3>${codeBlock(output)}` : ''}
+${practical(`<p>افتح Terminal وجرّب هذا الأمر الآن!</p>`)}
+`;
+}
+
+function lessonLinux6() {
+  return linuxCmd('ls','يعرض محتويات المجلد الحالي (List)',
+`ls          # عرض الملفات
+ls -l       # عرض تفصيلي (الصلاحيات، الحجم، التاريخ)
+ls -a       # عرض الملفات المخفية أيضاً
+ls -la      # عرض تفصيلي مع المخفية
+ls /etc     # عرض محتوى مجلد معين`,
+`drwxr-xr-x 2 user user 4096 Jan 1 10:00 Documents
+-rw-r--r-- 1 user user  512 Jan 1 09:00 notes.txt`);
+}
+
+function lessonLinux7() {
+  return linuxCmd('cd','التنقل بين المجلدات (Change Directory)',
+`cd /home/user     # الانتقال لمسار محدد
+cd Documents      # الانتقال لمجلد داخل الحالي
+cd ..             # الرجوع مجلد واحد للأعلى
+cd ~              # الانتقال للمجلد الشخصي
+cd /              # الانتقال للجذر (root)`);
+}
+
+function lessonLinux8() {
+  return linuxCmd('pwd','يعرض المسار الكامل للمجلد الحالي (Print Working Directory)',
+`pwd`,
+`/home/username/Documents`);
+}
+
+function lessonLinux9() {
+  return linuxCmd('mkdir','إنشاء مجلد جديد (Make Directory)',
+`mkdir photos              # إنشاء مجلد
+mkdir -p a/b/c            # إنشاء مجلدات متداخلة
+mkdir folder1 folder2     # إنشاء أكثر من مجلد`);
+}
+
+function lessonLinux10() {
+  return linuxCmd('rm','حذف الملفات والمجلدات (Remove)',
+`rm file.txt          # حذف ملف
+rm -r folder/        # حذف مجلد وكل ما بداخله
+rm -rf folder/       # حذف إجباري بدون تأكيد (احذر!)
+rm *.txt             # حذف كل ملفات .txt`) +
+`${infoBox('red','⚠️ تحذير خطير','rm -rf / يحذف كل النظام! لا تنفّذ هذا الأمر أبداً. لا يوجد سلة مهملات في Terminal — الحذف نهائي!')}`;
+}
+
+function lessonLinux11() {
+  return linuxCmd('cp و mv','نسخ ونقل الملفات',
+`# cp - نسخ
+cp file.txt backup.txt          # نسخ ملف
+cp -r folder/ backup/           # نسخ مجلد كامل
+
+# mv - نقل أو إعادة تسمية
+mv old.txt new.txt              # إعادة تسمية
+mv file.txt /home/user/docs/    # نقل لمجلد آخر`);
+}
+
+function lessonLinux12() {
+  return linuxCmd('touch','إنشاء ملف فارغ أو تحديث تاريخ الملف',
+`touch newfile.txt         # إنشاء ملف جديد
+touch file1.txt file2.txt # إنشاء أكثر من ملف`);
+}
+
+function lessonLinux13() {
+  return linuxCmd('cat','عرض محتوى الملفات (Concatenate)',
+`cat file.txt              # عرض محتوى الملف
+cat file1.txt file2.txt   # عرض ملفين
+cat -n file.txt           # عرض مع أرقام الأسطر
+cat file.txt | grep "text" # البحث عن نص داخل الملف`) +
+`${infoBox('green','💡 نصيحة','للملفات الكبيرة استخدم less أو more بدلاً من cat لتتمكن من التمرير')}`;
+}
+
+function lessonLinux14() {
+  return `
+<h3>🧹 الأمر clear</h3>
+<p>ينظّف شاشة Terminal ويُخلي المساحة. لا يحذف أي شيء.</p>
+${codeBlock(`clear     # ينظف الشاشة
+# أو اضغط Ctrl+L للنتيجة ذاتها`)}
+${infoBox('green','💡 مفيد','عند العمل لفترات طويلة وامتلاء الشاشة بالإخراجات، clear يُرتّب الأمور')}
+`;
+}
+
+function lessonLinux15() {
+  return `
+<h3>🔑 الصلاحيات وأمر chmod</h3>
+<p>لينكس نظام متعدد المستخدمين، لذا كل ملف له صلاحيات تحدد من يمكنه قراءته أو تعديله أو تنفيذه.</p>
+<h3>📋 فهم الصلاحيات</h3>
+${codeBlock(`-rwxr-xr-- 1 user group 512 Jan 1 file.txt
+│├──┤├──┤├──┤
+│ │   │   └── صلاحيات الآخرين (others)
+│ │   └────── صلاحيات المجموعة (group)
+│ └────────── صلاحيات المالك (owner)
+└──────────── نوع الملف (- ملف عادي, d مجلد)`)}
+<h3>🔢 القيم</h3>
+${codeBlock(`r = قراءة  (Read)   = 4
+w = كتابة  (Write)  = 2
+x = تنفيذ (Execute) = 1
+
+chmod 755 file.txt  → rwxr-xr-x
+chmod 644 file.txt  → rw-r--r--
+chmod +x script.sh  → إضافة إذن التنفيذ`)}
+${infoBox('red','🔒 في الأمن','صلاحيات خاطئة من أكثر الثغرات شيوعاً — ملف كلمات المرور يجب أن يكون 600 فقط!')}
+`;
+}
+
+function lessonLinux16() {
+  return `
+<h3>⚙️ العمليات (Processes) وأمر ps</h3>
+<p>كل برنامج يعمل هو عملية (Process) لها رقم فريد يُسمى PID (Process ID).</p>
+${codeBlock(`ps              # عرض عمليات الجلسة الحالية
+ps aux          # عرض كل العمليات (تفصيلي)
+ps aux | grep firefox  # البحث عن عملية معينة
+top             # عرض العمليات حية (مثل Task Manager)
+htop            # أفضل من top (إن كان مثبتاً)`)}
+<h3>📋 أعمدة ps aux</h3>
+${codeBlock(`USER    PID  %CPU %MEM   COMMAND
+root      1   0.0  0.1   /sbin/init
+user   1234   0.5  2.1   firefox`)}
+${practical(`<p>جرّب ps aux | grep ssh لترى إذا كان خادم SSH يعمل على نظامك</p>`)}
+`;
+}
+
+function lessonLinux17() {
+  return `
+<h3>🛑 الأمر kill</h3>
+<p>يُرسل إشارة لإيقاف عملية معينة باستخدام رقم الـ PID.</p>
+${codeBlock(`kill 1234           # إرسال SIGTERM (إيقاف مهذّب)
+kill -9 1234        # إرسال SIGKILL (إيقاف إجباري فوري)
+killall firefox     # إيقاف كل عمليات برنامج معين`)}
+<h3>🔢 إشارات kill الشائعة</h3>
+${codeBlock(`SIGTERM (15) — اطلب من العملية الإيقاف بلطف
+SIGKILL  (9) — أوقف العملية فوراً بدون تنظيف
+SIGHUP   (1) — أعد تحميل الإعدادات`)}
+${infoBox('blue','💡 كيف تجد PID؟','ps aux | grep اسم_البرنامج ثم انظر للعمود الثاني')}
+`;
+}
+
+function lessonLinux18() {
+  return `
+<h3>👑 الأمر sudo</h3>
+<p>الـ ${term('DHCP','DHCP')} — عذراً، <strong>sudo</strong> (Super User Do) يسمح لمستخدم عادي بتنفيذ أوامر بصلاحيات المستخدم الجذر (root).</p>
+${codeBlock(`sudo apt update             # تحديث قائمة الحزم
+sudo apt install nmap       # تثبيت برنامج
+sudo chmod 600 /etc/shadow  # تعديل صلاحيات ملف حساس
+sudo -i                     # الدخول كمستخدم root`)}
+<h3>🔐 لماذا sudo آمن؟</h3>
+<ul>
+<li>يطلب كلمة مرور المستخدم الحالي</li>
+<li>يسجّل كل الأوامر المنفّذة</li>
+<li>يقيّد من يستطيع استخدامه</li>
+<li>يمنع الأخطاء العرضية بالصلاحيات الكاملة</li>
+</ul>
+${infoBox('red','⚠️ تحذير','لا تعمل كـ root طوال الوقت! صلاحيات زائدة = خطر أكبر إن اختُرق حسابك')}
+`;
+}
+
+function lessonLinux19() {
+  return `
+<h3>👤 المستخدمون وإدارتهم</h3>
+<p>لينكس نظام متعدد المستخدمين. كل مستخدم له صلاحيات محددة.</p>
+${codeBlock(`# عرض المستخدمين
+cat /etc/passwd
+
+# إضافة مستخدم
+sudo adduser username
+
+# حذف مستخدم
+sudo deluser username
+
+# تغيير كلمة المرور
+sudo passwd username
+
+# عرض المستخدم الحالي
+whoami
+
+# عرض المجموعات
+groups username`)}
+<h3>📋 أنواع المستخدمين</h3>
+<ul>
+<li><strong>root:</strong> المستخدم الجذر — صلاحيات كاملة (UID=0)</li>
+<li><strong>System users:</strong> للخدمات والعمليات</li>
+<li><strong>Regular users:</strong> المستخدمون العاديون</li>
+</ul>
+${infoBox('red','🔒 في الأمن','/etc/shadow يحتوي كلمات المرور المشفرة — يجب أن يقرأه root فقط')}
+`;
+}
+
+function lessonLinux20() {
+  return `
+<h3>📦 إدارة الحزم (Package Management)</h3>
+<p>الحزمة (Package) هي برنامج جاهز للتثبيت. كل توزيعة لها مدير حزم خاص.</p>
+<h3>APT — مدير حزم Ubuntu/Debian</h3>
+${codeBlock(`sudo apt update             # تحديث قائمة الحزم المتاحة
+sudo apt upgrade            # تثبيت التحديثات
+sudo apt install nmap       # تثبيت برنامج
+sudo apt remove nmap        # إزالة برنامج
+apt search nmap             # البحث عن برنامج
+apt show nmap               # معلومات عن برنامج`)}
+<h3>أدوات Kali Linux الشهيرة</h3>
+${codeBlock(`sudo apt install nmap       # فحص الشبكات
+sudo apt install wireshark  # تحليل حزم الشبكة
+sudo apt install metasploit # إطار اختبار الاختراق
+sudo apt install burpsuite  # اختبار تطبيقات الويب`)}
+${infoBox('green','✅ تحديث منتظم','احرص على تحديث نظامك دائماً — التحديثات تُصلح ثغرات أمنية!')}
+`;
+}
+
+// CYBER LESSONS
+function lessonCyber1() {
+  return `
+<h3>🛡️ ما هو الأمن السيبراني؟</h3>
+<p>الأمن السيبراني (Cybersecurity) هو مجموعة التقنيات والعمليات والممارسات المصممة لحماية الأنظمة والشبكات والبيانات من الهجمات والأضرار والوصول غير المصرح به.</p>
+${infoBox('blue','📊 لماذا مهم؟','تكلفة الجرائم الإلكترونية عالمياً تتجاوز 8 تريليون دولار سنوياً (2023)')}
+<h3>🎯 مجالات الأمن السيبراني</h3>
+<ul>
+<li><strong>Network Security:</strong> حماية الشبكات</li>
+<li><strong>Application Security:</strong> حماية التطبيقات</li>
+<li><strong>Cloud Security:</strong> حماية البيانات السحابية</li>
+<li><strong>Endpoint Security:</strong> حماية الأجهزة</li>
+<li><strong>Identity & Access:</strong> إدارة الهويات والوصول</li>
+<li><strong>Incident Response:</strong> الاستجابة للحوادث</li>
+</ul>
+<h3>🔴🔵 Red Team vs Blue Team</h3>
+<ul>
+<li><strong>Red Team (الهجوم):</strong> يحاكي المهاجمين لاكتشاف الثغرات</li>
+<li><strong>Blue Team (الدفاع):</strong> يحمي ويكشف ويستجيب للهجمات</li>
+<li><strong>Purple Team:</strong> تعاون بين الفريقين</li>
+</ul>
+`;
+}
+
+function lessonCyber2() {
+  return `
+<h3>⚠️ التهديد والثغرة والهجوم</h3>
+<h3>🔴 التهديد (Threat)</h3>
+<p>أي خطر محتمل يمكن أن يضر بالنظام. مثل: مهاجم يريد سرقة بياناتك، أو كارثة طبيعية، أو موظف مهمل.</p>
+<h3>🕳️ الثغرة (Vulnerability)</h3>
+<p>نقطة ضعف في النظام يمكن استغلالها. مثل: برنامج غير محدّث، كلمة مرور ضعيفة، إعداد خاطئ.</p>
+<h3>⚔️ الهجوم (Attack)</h3>
+<p>استغلال فعلي للثغرة من قِبل تهديد. الهجوم = التهديد + الثغرة.</p>
+${infoBox('green','🔺 المعادلة','التهديد + الثغرة = هجوم محتمل. إصلاح الثغرة يمنع الهجوم حتى لو كان التهديد موجوداً!')}
+<h3>🎯 أنواع التهديدات</h3>
+<ul>
+<li><strong>خارجية:</strong> هاكرز، مجموعات إجرامية، دول معادية</li>
+<li><strong>داخلية:</strong> موظف ساخط، إهمال غير متعمد</li>
+<li><strong>تقنية:</strong> أخطاء البرمجيات، الأعطال</li>
+<li><strong>طبيعية:</strong> كوارث، انقطاع كهرباء</li>
+</ul>
+`;
+}
+
+function lessonCyber3() {
+  return `
+<h3>🔥 جدار الحماية (Firewall)</h3>
+<p>الـ ${term('Firewall','Firewall')} نظام يراقب ويفلتر حركة الشبكة بناءً على قواعد أمنية محددة. أول خط دفاع في أي شبكة.</p>
+<h3>⚙️ أنواع جدران الحماية</h3>
+<ul>
+<li><strong>Packet Filtering:</strong> يفحص كل حزمة بناءً على IP وPort والبروتوكول</li>
+<li><strong>Stateful:</strong> يتتبع حالة الاتصالات ويفهم السياق</li>
+<li><strong>Application Layer:</strong> يفهم محتوى التطبيقات (HTTP, FTP)</li>
+<li><strong>Next-Generation (NGFW):</strong> يجمع كل الأنواع مع ذكاء اصطناعي</li>
+</ul>
+<h3>📋 مثال على قواعد Firewall</h3>
+${codeBlock(`ALLOW   TCP  any → 80   (السماح للمتصفحين)
+ALLOW   TCP  any → 443  (السماح HTTPS)
+DENY    TCP  any → 22   (حجب SSH من الخارج)
+DENY    all  any → any  (حجب كل شيء آخر)`)}
+${practical(`<p>ويندوز: ابحث عن "Windows Defender Firewall" في قائمة البداية. يمكنك رؤية القواعد النشطة!</p>`)}
+`;
+}
+
+function lessonCyber4() {
+  return `
+<h3>🔐 التشفير (Encryption)</h3>
+<p>الـ ${term('Encryption','Encryption')} تحويل البيانات لشكل غير مقروء (Ciphertext) إلا لمن يملك مفتاح فك التشفير.</p>
+<h3>🔑 نوعا التشفير</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0">
+<div class="info-box green"><div class="ib-title">Symmetric (متماثل)</div><p>نفس المفتاح للتشفير وفك التشفير.<br>سريع. مثل: AES<br>مشكلة: كيف تشارك المفتاح؟</p></div>
+<div class="info-box blue"><div class="ib-title">Asymmetric (غير متماثل)</div><p>مفتاح عام + مفتاح خاص.<br>أبطأ. مثل: RSA<br>مثالي لتبادل المفاتيح.</p></div>
+</div>
+<h3>📋 أشهر خوارزميات التشفير</h3>
+<ul>
+<li><strong>AES:</strong> المعيار الذهبي للتشفير المتماثل (128/256 bit)</li>
+<li><strong>RSA:</strong> التشفير غير المتماثل الأشهر</li>
+<li><strong>ChaCha20:</strong> سريع للأجهزة الضعيفة</li>
+<li><strong>TLS:</strong> يجمع asymmetric للمفاتيح وsymmetric للبيانات</li>
+</ul>
+${infoBox('red','⚠️ تحذير','التشفير الضعيف أو المطبّق بشكل خاطئ أسوأ من عدم التشفير — يعطي إحساساً زائفاً بالأمان')}
+`;
+}
+
+function lessonCyber5() {
+  return `
+<h3>🔏 الهاش (Hashing)</h3>
+<p>الـ ${term('Hashing','Hashing')} تحويل البيانات لقيمة ثابتة الطول (Hash) غير قابلة للعكس. تختلف عن التشفير — لا يوجد مفتاح لفك الهاش!</p>
+${codeBlock(`SHA-256("مرحبا") = 6f9c1...8a4b (64 حرف دائماً)
+SHA-256("مرحبـا") = 2c4f8...9d1e (مختلف تماماً!)`)}
+<h3>✅ استخدامات الهاش</h3>
+<ul>
+<li><strong>حفظ كلمات المرور:</strong> قاعدة البيانات تحفظ hash وليس النص</li>
+<li><strong>التحقق من سلامة الملفات:</strong> الـ hash يتغير عند تعديل الملف</li>
+<li><strong>التوقيعات الرقمية:</strong> التحقق من مصدر البيانات</li>
+<li><strong>Blockchain:</strong> ربط الكتل معاً</li>
+</ul>
+<h3>📋 خوارزميات الهاش</h3>
+<ul>
+<li><strong>MD5:</strong> قديم وضعيف — لا تستخدمه للأمن</li>
+<li><strong>SHA-1:</strong> ضعيف أيضاً</li>
+<li><strong>SHA-256/512:</strong> آمن وموصى به</li>
+<li><strong>bcrypt:</strong> الأفضل لكلمات المرور</li>
+</ul>
+${infoBox('red','⚠️ هجوم Rainbow Table','جدول ضخم يربط كلمات مرور شائعة بـ hashها. Salt (ملح عشوائي) يُبطله')}
+`;
+}
+
+function lessonCyber6() {
+  return `
+<h3>🪪 المصادقة (Authentication)</h3>
+<p>Authentication = التحقق من هوية المستخدم. "من أنت؟"</p>
+<p>Authorization = التحقق من صلاحياته. "ماذا تستطيع فعله؟"</p>
+<h3>🔑 عوامل المصادقة</h3>
+<ul>
+<li><strong>شيء تعرفه:</strong> كلمة مرور، PIN، سؤال أمان</li>
+<li><strong>شيء تملكه:</strong> هاتف، USB Key، بطاقة</li>
+<li><strong>شيء أنت عليه:</strong> بصمة، وجه، عين</li>
+</ul>
+${infoBox('green','🛡️ MFA','استخدام عاملين أو أكثر يجعل الاختراق أصعب بكثير — حتى لو سُرقت كلمة المرور')}
+<h3>📋 ممارسات كلمات المرور الجيدة</h3>
+<ul>
+<li>12 حرفاً على الأقل</li>
+<li>أحرف كبيرة وصغيرة وأرقام ورموز</li>
+<li>كلمة مرور مختلفة لكل موقع</li>
+<li>استخدام Password Manager</li>
+</ul>
+`;
+}
+
+function lessonCyber7() {
+  return `
+<h3>🖥️ الخادم (Server) والعميل (Client)</h3>
+<p>الإنترنت يعتمد على نموذج Client-Server:</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0">
+<div class="info-box blue"><div class="ib-title">Client (العميل)</div><p>الجهاز الذي يطلب الخدمة<br>مثل: متصفحك، هاتفك<br>يبدأ الاتصال</p></div>
+<div class="info-box green"><div class="ib-title">${term('Server','Server')} (الخادم)</div><p>الجهاز الذي يقدم الخدمة<br>مثل: خادم google.com<br>يستجيب للطلبات</p></div>
+</div>
+<h3>📋 أنواع الخوادم</h3>
+<ul>
+<li><strong>Web Server:</strong> يخدم صفحات الويب (Apache, Nginx)</li>
+<li><strong>Database Server:</strong> يخزن ويُدير البيانات</li>
+<li><strong>DNS Server:</strong> يترجم الأسماء لـ IP</li>
+<li><strong>Mail Server:</strong> يُرسل ويستقبل البريد</li>
+<li><strong>FTP Server:</strong> نقل الملفات</li>
+</ul>
+${infoBox('red','🎯 هدف المهاجمين','الخوادم هي الأهداف الأساسية للهجمات لأنها تحوي بيانات ملايين المستخدمين')}
+`;
+}
+
+function lessonCyber8() {
+  return `
+<h3>👁️ IDS — نظام كشف التسلل</h3>
+<p>الـ ${term('IDS','IDS')} (Intrusion Detection System) يراقب الشبكة أو النظام ويكشف الأنشطة المشبوهة والهجمات.</p>
+<h3>🔍 نوعا IDS</h3>
+<ul>
+<li><strong>NIDS (Network-based):</strong> يراقب حركة الشبكة بأكملها</li>
+<li><strong>HIDS (Host-based):</strong> يراقب نظام ملفات جهاز واحد</li>
+</ul>
+<h3>🧠 أساليب الكشف</h3>
+<ul>
+<li><strong>Signature-based:</strong> يقارن بأنماط هجمات معروفة — سريع لكن يفشل مع الهجمات الجديدة</li>
+<li><strong>Anomaly-based:</strong> يتعلم السلوك الطبيعي ويُنبّه عند الشذوذ — يكشف الهجمات الجديدة لكن false positives أكثر</li>
+</ul>
+${infoBox('orange','⚠️ محدودية IDS','IDS يكشف ويُنبّه فقط — لا يمنع الهجوم. تحتاج IPS للمنع')}
+`;
+}
+
+function lessonCyber9() {
+  return `
+<h3>🛡️ IPS — نظام منع التسلل</h3>
+<p>الـ ${term('IPS','IPS')} (Intrusion Prevention System) مثل IDS لكن يتخذ إجراءات تلقائية لمنع الهجمات.</p>
+<h3>⚡ ما يمكن أن يفعله IPS</h3>
+<ul>
+<li>حجب الاتصال المشبوه فوراً</li>
+<li>إضافة قاعدة للـ Firewall</li>
+<li>إعادة تعيين الاتصال</li>
+<li>تنبيه فريق الأمن</li>
+</ul>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0">
+<div class="info-box blue"><div class="ib-title">IDS</div><p>يراقب 👁️<br>يكشف ✅<br>يُنبّه 🔔<br>لا يمنع ❌</p></div>
+<div class="info-box green"><div class="ib-title">IPS</div><p>يراقب 👁️<br>يكشف ✅<br>يُنبّه 🔔<br>يمنع ✅</p></div>
+</div>
+${infoBox('orange','⚠️ تحدي','IPS قد يحجب حركة مشروعة (False Positive) — إعداد القواعد بدقة أمر بالغ الأهمية')}
+`;
+}
+
+function lessonCyber10() {
+  return `
+<h3>🔑 المصادقة متعددة العوامل MFA</h3>
+<p>MFA تضيف طبقات أمان إضافية بعد كلمة المرور. حتى لو سُرقت كلمتك، المهاجم لا يستطيع الدخول.</p>
+<h3>📱 أمثلة على MFA</h3>
+<ul>
+<li><strong>SMS OTP:</strong> رمز يُرسل لهاتفك (جيد لكن قابل للاختراق عبر SIM Swap)</li>
+<li><strong>Authenticator App:</strong> Google Authenticator, Authy (أفضل)</li>
+<li><strong>Hardware Key:</strong> YubiKey — الأقوى</li>
+<li><strong>Biometric:</strong> بصمة الإصبع أو الوجه</li>
+</ul>
+${infoBox('green','✅ توصية','فعّل MFA على كل حساباتك المهمة — Gmail, Instagram, البنك. هذا أهم شيء تفعله اليوم لحماية نفسك!')}
+`;
+}
+
+function lessonCyber11() {
+  return `
+<h3>🔒 VPN — الشبكة الخاصة الافتراضية</h3>
+<p>VPN (Virtual Private Network) يُنشئ نفقاً مشفراً بين جهازك والإنترنت، يخفي بياناتك ويُغيّر ظاهر عنوان IP.</p>
+<h3>⚙️ كيف يعمل؟</h3>
+<div class="step-flow">
+<div class="step-item"><div class="step-num">1</div><div class="step-body"><div class="step-title">الاتصال</div><div class="step-desc">جهازك يتصل بخادم VPN بتشفير قوي</div></div></div>
+<div class="step-item"><div class="step-num">2</div><div class="step-body"><div class="step-title">الإخفاء</div><div class="step-desc">طلباتك تظهر بـ IP خادم VPN وليس IP الحقيقي</div></div></div>
+<div class="step-item"><div class="step-num">3</div><div class="step-body"><div class="step-title">التشفير</div><div class="step-desc">بياناتك مشفرة — حتى مزود الإنترنت لا يراها</div></div></div>
+</div>
+<h3>✅ استخدامات VPN</h3>
+<ul>
+<li>الحماية على الشبكات العامة</li>
+<li>تجاوز القيود الجغرافية</li>
+<li>اتصال العمل عن بُعد بالشبكة الداخلية</li>
+</ul>
+${infoBox('orange','⚠️ تحذير','VPN يحمي الاتصال لكنه ليس درعاً كاملاً — لا يحميك من Malware أو Phishing')}
+`;
+}
+
+function lessonCyber12() {
+  return `
+<h3>⚖️ CIA Triad — ثالوث الأمن السيبراني</h3>
+<p>ثالوث CIA هو المبدأ الأساسي للأمن السيبراني — كل قرار أمني يتمحور حوله:</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:16px 0">
+<div class="info-box blue"><div class="ib-title">C — Confidentiality<br>السرية</div><p>البيانات لا تُكشف إلا لمن يحق له. التشفير، MFA، صلاحيات الوصول.</p></div>
+<div class="info-box green"><div class="ib-title">I — Integrity<br>السلامة</div><p>البيانات لا تُعدَّل بغير إذن. الهاش، التوقيع الرقمي، الـ logs.</p></div>
+<div class="info-box purple"><div class="ib-title">A — Availability<br>التوفر</div><p>النظام متاح للمستخدمين المصرح لهم دائماً. Backup، DDoS protection.</p></div>
+</div>
+${infoBox('orange','⚠️ التوازن','أحياناً تتعارض المبادئ الثلاثة. مثلاً: التشفير يحسن السرية لكن قد يُبطئ التوفر')}
+`;
+}
+
+function lessonCyber13() {
+  return `
+<h3>🎫 إدارة الهويات والوصول (IAM)</h3>
+<p>IAM نظام يضمن أن الشخص الصحيح يصل للمورد الصحيح في الوقت الصحيح فقط.</p>
+<h3>📋 مبدأ Least Privilege</h3>
+<p>كل مستخدم يجب أن يملك الحد الأدنى من الصلاحيات اللازمة لعمله — لا أقل ولا أكثر.</p>
+${infoBox('green','✅ مثال','محاسب الشركة يحتاج صلاحيات للأنظمة المالية فقط — ليس للخوادم أو قواعد بيانات العملاء')}
+<h3>🔑 مكونات IAM</h3>
+<ul>
+<li><strong>Authentication:</strong> التحقق من الهوية</li>
+<li><strong>Authorization:</strong> تحديد ما يمكن فعله</li>
+<li><strong>Accounting/Audit:</strong> تسجيل كل ما يتم</li>
+<li><strong>SSO:</strong> تسجيل دخول واحد لخدمات متعددة</li>
+</ul>
+`;
+}
+
+function lessonCyber14() {
+  return `
+<h3>🚨 الاستجابة للحوادث (Incident Response)</h3>
+<p>خطة منهجية للتعامل مع الهجمات والاختراقات بسرعة وكفاءة لتقليل الضرر.</p>
+<h3>📋 مراحل IR (PICERL)</h3>
+<div class="step-flow">
+<div class="step-item"><div class="step-num">1</div><div class="step-body"><div class="step-title">التحضير (Preparation)</div><div class="step-desc">بناء الفريق، الأدوات، الخطط قبل حدوث الهجوم</div></div></div>
+<div class="step-item"><div class="step-num">2</div><div class="step-body"><div class="step-title">التعرف (Identification)</div><div class="step-desc">اكتشاف أن حادثة أمنية قد وقعت</div></div></div>
+<div class="step-item"><div class="step-num">3</div><div class="step-body"><div class="step-title">الاحتواء (Containment)</div><div class="step-desc">عزل الأنظمة المصابة لمنع انتشار الضرر</div></div></div>
+<div class="step-item"><div class="step-num">4</div><div class="step-body"><div class="step-title">الإزالة (Eradication)</div><div class="step-desc">حذف البرمجيات الخبيثة وإغلاق الثغرات</div></div></div>
+<div class="step-item"><div class="step-num">5</div><div class="step-body"><div class="step-title">الاسترداد (Recovery)</div><div class="step-desc">إعادة الأنظمة للعمل الطبيعي بأمان</div></div></div>
+<div class="step-item"><div class="step-num">6</div><div class="step-body"><div class="step-title">الدروس المستفادة (Lessons)</div><div class="step-desc">تحليل ما حدث لمنع تكراره</div></div></div>
+</div>
+`;
+}
+
+// PENTEST LESSONS
+function pathCard(color, title, body) {
+  return `<div class="info-box ${color}" style="margin-bottom:20px">${body}</div>`;
+}
+
+function lessonPentest1() {
+  return `
+<h3>🛡️ ما هو الأمن السيبراني؟</h3>
+<p>الأمن السيبراني هو مجموعة التقنيات والممارسات والعمليات التي تهدف إلى حماية الأنظمة الرقمية والشبكات والبيانات من الوصول غير المصرح به والهجمات الإلكترونية والأضرار المتعمدة وغير المتعمدة.</p>
+<p>ببساطة أكثر: كلما تعاملنا مع الإنترنت في حياتنا اليومية — من تصفح المواقع ودفع الفواتير إلكترونياً وصولاً إلى إدارة المستشفيات والبنوك — يصبح هناك حاجة ماسة لأشخاص يحمون هذه الأنظمة من الخطر.</p>
+
+${infoBox('blue','📊 الأمن السيبراني بالأرقام','تُقدَّر تكلفة الجرائم الإلكترونية عالمياً بأكثر من 8 تريليون دولار سنوياً. ويتوقع الخبراء أن يصل الرقم إلى 10.5 تريليون بحلول عام 2025. هذا يعني أن الطلب على المتخصصين في هذا المجال في ارتفاع مستمر.')}
+
+<h3>🌍 لماذا الأمن السيبراني مهم؟</h3>
+<p>نعيش في عصر تعتمد فيه كل مؤسسة تقريباً على الأنظمة الرقمية: المستشفيات تحفظ سجلات المرضى إلكترونياً، والبنوك تُدير ملايين المعاملات يومياً، والحكومات تُخزّن وثائق حساسة عبر الإنترنت. أي ثغرة في هذه الأنظمة قد تؤدي إلى:</p>
+<ul>
+<li>سرقة البيانات الشخصية لملايين المستخدمين</li>
+<li>خسائر مالية ضخمة للشركات والأفراد</li>
+<li>توقف الخدمات الحيوية كالمستشفيات والبنوك</li>
+<li>التجسس على المعلومات الحكومية السرية</li>
+<li>تدمير البنية التحتية للدول</li>
+</ul>
+
+<h3>👤 فائدة الأمن السيبراني للأفراد</h3>
+<ul>
+<li><strong>حماية الحسابات الشخصية:</strong> البريد الإلكتروني، الحسابات المصرفية، وسائل التواصل الاجتماعي</li>
+<li><strong>حماية الخصوصية:</strong> منع التجسس على اتصالاتك وبياناتك</li>
+<li><strong>الحماية المالية:</strong> تجنب عمليات الاحتيال وسرقة بطاقات الائتمان</li>
+<li><strong>فرص مهنية واعدة:</strong> الدخول في مجال من أسرع المجالات نمواً في العالم</li>
+</ul>
+
+<h3>🏢 فائدة الأمن السيبراني للشركات</h3>
+<ul>
+<li><strong>حماية الأصول الرقمية:</strong> الكود المصدري، قواعد البيانات، الأسرار التجارية</li>
+<li><strong>الامتثال للقوانين:</strong> كثير من الدول تُلزم الشركات بمعايير أمنية</li>
+<li><strong>الحفاظ على الثقة:</strong> عميل آمن هو عميل مخلص</li>
+<li><strong>استمرارية الأعمال:</strong> منع توقف الخدمات جراء الهجمات</li>
+</ul>
+
+${infoBox('green','🎓 الخلاصة','الأمن السيبراني ليس ترفاً تقنياً — بل هو ضرورة حيوية لكل فرد ومؤسسة في العصر الرقمي. وتعلّمه يفتح أمامك أبواباً واسعة من الفرص المهنية.')}
+`;
+}
+
+function lessonPentest2() {
+  return `
+<h3>🕵️ مسار اختبار الاختراق (Penetration Testing)</h3>
+<span class="tag orange" style="margin-bottom:14px;display:inline-block">⚡ مستوى الصعوبة: متوسط إلى متقدم</span>
+
+<h3>📌 تعريف المسار</h3>
+<p>مختبر الاختراق (أو الهاكر الأخلاقي) هو محترف أمني يُحاكي هجمات المجرمين الإلكترونيين على الأنظمة والشبكات والتطبيقات — لكن بإذن رسمي ومكتوب من صاحب النظام — بهدف اكتشاف الثغرات قبل أن يجدها المهاجمون الحقيقيون.</p>
+
+<h3>🔧 ماذا يفعل مختبر الاختراق؟</h3>
+<ul>
+<li>يُخطّط ويُنفّذ اختبارات أمنية شاملة على الأنظمة</li>
+<li>يبحث عن الثغرات في الشبكات والتطبيقات وقواعد البيانات</li>
+<li>يُحاكي أساليب الهاجمين الحقيقيين لتقييم مستوى الأمان</li>
+<li>يُعدّ تقارير تفصيلية تشرح الثغرات المكتشفة وطرق إصلاحها</li>
+<li>يُقدّم توصيات عملية لتحسين الأمان</li>
+</ul>
+
+<h3>🧠 أهم المهارات المطلوبة</h3>
+<ul>
+<li>فهم عميق للشبكات وبروتوكولاتها</li>
+<li>معرفة بأنظمة التشغيل (لينكس وويندوز)</li>
+<li>أساسيات البرمجة (Python أو Bash على الأقل)</li>
+<li>التفكير النقدي وحل المشكلات بطريقة إبداعية</li>
+<li>معرفة بأنواع الثغرات الشائعة (OWASP Top 10)</li>
+</ul>
+
+<h3>🛠️ أمثلة على الأدوات المستخدمة</h3>
+${codeBlock(`Nmap        — فحص الشبكات والمنافذ
+Metasploit  — إطار اختبار الاختراق الشامل
+Burp Suite  — اختبار تطبيقات الويب
+Wireshark   — تحليل حزم الشبكة
+Kali Linux  — توزيعة لينكس مخصصة للاختبار`)}
+
+<h3>💡 الفائدة من تعلم هذا المسار</h3>
+<p>تعلّم اختبار الاختراق يمنحك فهماً شاملاً لكيفية تفكير المهاجمين، مما يجعلك قادراً على بناء دفاعات أقوى. كما يُعدّ هذا المسار من أعلى المسارات أجراً في الأمن السيبراني.</p>
+
+${infoBox('purple','💼 الوظائف المرتبطة','Penetration Tester — Ethical Hacker — Red Team Specialist — Bug Bounty Hunter — Vulnerability Assessor')}
+`;
+}
+
+function lessonPentest3() {
+  return `
+<h3>🔎 مسار محلل الأمن السيبراني (Security Analyst)</h3>
+<span class="tag green" style="margin-bottom:14px;display:inline-block">🌱 مستوى الصعوبة: مبتدئ إلى متوسط — مثالي للبداية</span>
+
+<h3>📌 تعريف المسار</h3>
+<p>محلل الأمن السيبراني هو المسؤول عن مراقبة الأنظمة والشبكات بشكل مستمر، والكشف عن أي نشاط مشبوه أو هجوم إلكتروني، والتحقيق في الحوادث الأمنية. يُعدّ هذا المسار من أكثر المسارات طلباً وهو نقطة دخول ممتازة للمبتدئين في المجال.</p>
+
+<h3>🔧 ماذا يفعل محلل الأمن السيبراني؟</h3>
+<ul>
+<li>يراقب سجلات النظام (Logs) والتنبيهات الأمنية يومياً</li>
+<li>يحلل الحوادث الأمنية ويُحدّد مصدرها وحجمها</li>
+<li>يُعدّ تقارير دورية عن الوضع الأمني للمؤسسة</li>
+<li>يتابع آخر التهديدات والثغرات الجديدة</li>
+<li>يُساعد في رسم السياسات الأمنية للمؤسسة</li>
+</ul>
+
+<h3>🧠 أهم المهارات المطلوبة</h3>
+<ul>
+<li>فهم أساسيات الشبكات والبروتوكولات</li>
+<li>القدرة على تحليل السجلات (Log Analysis)</li>
+<li>معرفة بأدوات SIEM وكيفية تشغيلها</li>
+<li>التفكير التحليلي والانتباه للتفاصيل</li>
+<li>معرفة بأنواع الهجمات الإلكترونية الشائعة</li>
+</ul>
+
+<h3>🛠️ أمثلة على الأدوات المستخدمة</h3>
+${codeBlock(`Splunk / IBM QRadar — منصات SIEM لتحليل الأحداث
+Wireshark           — تحليل حزم الشبكة
+VirusTotal          — تحليل الملفات المشبوهة
+TheHive             — إدارة الحوادث الأمنية
+MITRE ATT&CK        — إطار فهم تكتيكات الهاجمين`)}
+
+<h3>💡 الفائدة من تعلم هذا المسار</h3>
+<p>يمنحك هذا المسار نظرة شاملة على الأمن السيبراني من زاوية دفاعية، وهو مناسب جداً لمن يحب التحليل والبحث عن الأنماط والتفاصيل. كما أنه يُمثّل بوابة طبيعية للتخصص في مسارات أكثر تقدماً.</p>
+
+${infoBox('blue','💼 الوظائف المرتبطة','SOC Analyst (Level 1/2/3) — Cybersecurity Analyst — Threat Intelligence Analyst — Security Operations Specialist')}
+`;
+}
+
+function lessonPentest4() {
+  return `
+<h3>🌐 مسار أمن الشبكات (Network Security)</h3>
+<span class="tag blue" style="margin-bottom:14px;display:inline-block">📘 مستوى الصعوبة: مبتدئ إلى متوسط</span>
+
+<h3>📌 تعريف المسار</h3>
+<p>متخصص أمن الشبكات يركّز على حماية البنية التحتية للشبكة من الهجمات الخارجية والداخلية. هذا المسار يُعدّ الأساس الذي تقوم عليه معظم التخصصات الأخرى في الأمن السيبراني، إذ بدون فهم الشبكات لا يمكن فهم أي هجوم أو دفاع.</p>
+
+<h3>🔧 ماذا يفعل متخصص أمن الشبكات؟</h3>
+<ul>
+<li>يُصمّم ويُطبّق بنية شبكية آمنة للمؤسسات</li>
+<li>يُعدّ ويُدير جدران الحماية (Firewalls) وأنظمة IDS/IPS</li>
+<li>يراقب حركة الشبكة ويكتشف الأنماط غير الطبيعية</li>
+<li>يُنفّذ سياسات التجزئة الشبكية (Network Segmentation)</li>
+<li>يُدير شبكات VPN والاتصالات المشفرة</li>
+</ul>
+
+<h3>🧠 أهم المهارات المطلوبة</h3>
+<ul>
+<li>فهم عميق لبروتوكولات الشبكات (TCP/IP, DNS, DHCP)</li>
+<li>إتقان إعداد الراوترات والسويتشات (Cisco, Juniper)</li>
+<li>معرفة بأنواع جدران الحماية وأنظمة الكشف عن التسلل</li>
+<li>فهم نماذج OSI و TCP/IP</li>
+<li>أساسيات التشفير وبروتوكولات الأمان</li>
+</ul>
+
+<h3>🛠️ أمثلة على الأدوات المستخدمة</h3>
+${codeBlock(`Cisco ASA / Palo Alto  — جدران الحماية المتقدمة
+Snort / Suricata       — أنظمة IDS/IPS مفتوحة المصدر
+Wireshark              — تحليل حركة الشبكة
+pfSense                — جدار حماية مفتوح المصدر
+Nmap                   — فحص الشبكات`)}
+
+<h3>💡 الفائدة من تعلم هذا المسار</h3>
+<p>أمن الشبكات هو العمود الفقري للأمن السيبراني. شركات الاتصالات والبنوك والحكومات وكل مؤسسة لها شبكة تحتاج متخصصاً في هذا المجال. الطلب على هذه المهارات لا ينقطع.</p>
+
+${infoBox('green','💼 الوظائف المرتبطة','Network Security Engineer — Firewall Administrator — Network Security Analyst — Security Architect')}
+`;
+}
+
+function lessonPentest5() {
+  return `
+<h3>⚙️ مسار مهندس الأمن السيبراني (Security Engineer)</h3>
+<span class="tag purple" style="margin-bottom:14px;display:inline-block">🔴 مستوى الصعوبة: متوسط إلى متقدم</span>
+
+<h3>📌 تعريف المسار</h3>
+<p>مهندس الأمن السيبراني هو الشخص المسؤول عن بناء وتطوير وصيانة الأنظمة والأدوات والبنية التحتية الأمنية للمؤسسة. يختلف عن المحلل في أنه يبني الحلول الأمنية بدلاً من مجرد مراقبتها واستخدامها.</p>
+
+<h3>🔧 ماذا يفعل مهندس الأمن السيبراني؟</h3>
+<ul>
+<li>يُصمّم ويبني الأنظمة الأمنية من الصفر</li>
+<li>يطوّر أدوات وسكريبتات لأتمتة المهام الأمنية</li>
+<li>يُدمج الأمان في مراحل تطوير البرمجيات (DevSecOps)</li>
+<li>يُقيّم الحلول الأمنية التجارية ويختار الأنسب للمؤسسة</li>
+<li>يتعاون مع فرق التطوير لضمان أمان المنتجات</li>
+</ul>
+
+<h3>🧠 أهم المهارات المطلوبة</h3>
+<ul>
+<li>برمجة متقدمة (Python, Go, C++ أو Java)</li>
+<li>فهم عميق لأنظمة التشغيل والشبكات</li>
+<li>خبرة في البنية التحتية السحابية</li>
+<li>معرفة بمنهجيات DevSecOps و CI/CD</li>
+<li>القدرة على تصميم أنظمة آمنة من الأساس (Security by Design)</li>
+</ul>
+
+<h3>🛠️ أمثلة على الأدوات المستخدمة</h3>
+${codeBlock(`Python / Bash    — كتابة أدوات الأتمتة الأمنية
+Terraform        — إدارة البنية التحتية كوود
+Docker / K8s     — أمان الحاويات
+HashiCorp Vault  — إدارة الأسرار والمفاتيح
+SonarQube        — تحليل أمان الكود`)}
+
+<h3>💡 الفائدة من تعلم هذا المسار</h3>
+<p>مهندس الأمن السيبراني من أعلى المناصب الأمنية أجراً. تجمع هذه الوظيفة بين البرمجة والأمن والهندسة، مما يجعلها مطلوبة جداً في شركات التقنية الكبرى.</p>
+
+${infoBox('orange','💼 الوظائف المرتبطة','Security Engineer — DevSecOps Engineer — Platform Security Engineer — Security Architect — Staff Security Engineer')}
+`;
+}
+
+function lessonPentest6() {
+  return `
+<h3>🔬 مسار الباحث الأمني (Security Researcher)</h3>
+<span class="tag red" style="margin-bottom:14px;display:inline-block">🔴 مستوى الصعوبة: متقدم</span>
+
+<h3>📌 تعريف المسار</h3>
+<p>الباحث الأمني هو المختص الذي يعمل في الخطوط الأمامية لاكتشاف ثغرات جديدة ودراسة البرمجيات الخبيثة والتهديدات المتقدمة. عمله يُساهم في تحسين أمان العالم الرقمي بأسره من خلال الإفصاح المسؤول عن الثغرات.</p>
+
+<h3>🔧 ماذا يفعل الباحث الأمني؟</h3>
+<ul>
+<li>يبحث عن ثغرات Zero-Day في البرمجيات والأنظمة</li>
+<li>يُحلّل البرمجيات الخبيثة (Malware Analysis) لفهم آليات عملها</li>
+<li>يطوّر أدوات ومنهجيات أمنية جديدة</li>
+<li>يُفصح عن الثغرات بشكل مسؤول لشركات التقنية (Responsible Disclosure)</li>
+<li>يُشارك نتائجه في مؤتمرات أمنية مثل DEF CON و Black Hat</li>
+</ul>
+
+<h3>🧠 أهم المهارات المطلوبة</h3>
+<ul>
+<li>فهم معمّق لهندسة المعالجات (Assembly, x86/x64)</li>
+<li>الهندسة العكسية (Reverse Engineering)</li>
+<li>برمجة متقدمة وفهم آليات عمل الأنظمة من الداخل</li>
+<li>فضول علمي لا حدود له ومثابرة عالية</li>
+<li>معرفة بالتشفير والخوارزميات</li>
+</ul>
+
+<h3>🛠️ أمثلة على الأدوات المستخدمة</h3>
+${codeBlock(`IDA Pro / Ghidra   — الهندسة العكسية
+x64dbg / WinDbg    — التنقيح (Debugging)
+Binary Ninja       — تحليل الثنائيات
+Cuckoo Sandbox     — تحليل البرمجيات الخبيثة
+Fuzzing Tools      — اكتشاف الثغرات تلقائياً`)}
+
+<h3>💡 الفائدة من تعلم هذا المسار</h3>
+<p>الباحثون الأمنيون هم من يحمون العالم الرقمي قبل أن تصبح الثغرات سلاحاً بيد المجرمين. يُعدّ هذا المسار من أرقى المسارات وأكثرها تأثيراً، ويفتح أبواب Bug Bounty Programs التي تُدرّ عليك آلاف الدولارات مقابل كل ثغرة تكتشفها.</p>
+
+${infoBox('red','💼 الوظائف المرتبطة','Security Researcher — Malware Analyst — Reverse Engineer — Vulnerability Researcher — Bug Bounty Hunter')}
+`;
+}
+
+function lessonPentest7() {
+  return `
+<h3>🚨 مسار الاستجابة للحوادث (Incident Response)</h3>
+<span class="tag blue" style="margin-bottom:14px;display:inline-block">📘 مستوى الصعوبة: متوسط</span>
+
+<h3>📌 تعريف المسار</h3>
+<p>متخصص الاستجابة للحوادث هو الشخص الذي يُدار له الاتصال في لحظة الأزمة — عندما تتعرض المؤسسة لهجوم إلكتروني. مهمته احتواء الضرر بأسرع وقت ممكن، والتحقيق في ما حدث، واستعادة النظام لحالته الطبيعية.</p>
+
+<h3>🔧 ماذا يفعل متخصص الاستجابة للحوادث؟</h3>
+<ul>
+<li>يُقيّم الحوادث الأمنية ويُحدّد خطورتها بسرعة</li>
+<li>يحتوي الهجوم ويمنع انتشاره في الشبكة</li>
+<li>يجمع الأدلة الرقمية ويحللها (Digital Forensics)</li>
+<li>يستعيد الأنظمة المتضررة ويُعيدها للعمل</li>
+<li>يوثّق كل ما حدث ويُحلّل الأسباب الجذرية لمنع التكرار</li>
+</ul>
+
+<h3>🧠 أهم المهارات المطلوبة</h3>
+<ul>
+<li>تحليل السجلات وقراءة الأدلة الرقمية</li>
+<li>فهم أساليب الهجوم وكيفية الكشف عنها</li>
+<li>العمل تحت الضغط وإيجاد حلول سريعة</li>
+<li>معرفة بالطب الجنائي الرقمي (Digital Forensics)</li>
+<li>التواصل الفعّال مع الإدارة وفرق التقنية</li>
+</ul>
+
+<h3>🛠️ أمثلة على الأدوات المستخدمة</h3>
+${codeBlock(`Volatility      — تحليل الذاكرة الحية
+Autopsy / FTK   — التحليل الجنائي الرقمي
+TheHive         — منصة إدارة الحوادث
+Velociraptor    — جمع الأدلة بشكل موزّع
+MISP            — مشاركة مؤشرات التهديد`)}
+
+<h3>💡 الفائدة من تعلم هذا المسار</h3>
+<p>كل مؤسسة تحتاج فريق استجابة للحوادث جاهزاً. هذا المسار يُعلّمك كيف تفكر في أصعب اللحظات، وكيف تُحوّل الأزمة إلى معلومات تُقوّي الأمان مستقبلاً.</p>
+
+${infoBox('orange','💼 الوظائف المرتبطة','Incident Responder — DFIR Analyst — Digital Forensics Investigator — Threat Hunter — CSIRT Member')}
+`;
+}
+
+function lessonPentest8() {
+  return `
+<h3>📱 مسار أمن التطبيقات (Application Security)</h3>
+<span class="tag purple" style="margin-bottom:14px;display:inline-block">🔴 مستوى الصعوبة: متوسط إلى متقدم</span>
+
+<h3>📌 تعريف المسار</h3>
+<p>متخصص أمن التطبيقات يركّز على ضمان أمان تطبيقات الويب وتطبيقات الهاتف والبرمجيات بشكل عام. يعمل على اكتشاف الثغرات البرمجية ويُساعد المطوّرين على كتابة كود آمن من البداية.</p>
+
+<h3>🔧 ماذا يفعل متخصص أمن التطبيقات؟</h3>
+<ul>
+<li>يختبر تطبيقات الويب بحثاً عن ثغرات مثل SQL Injection وXSS</li>
+<li>يُراجع الكود البرمجي أمنياً (Code Review)</li>
+<li>يُدمج فحوصات أمنية في دورة تطوير البرمجيات</li>
+<li>يُدرّب المطوّرين على ممارسات البرمجة الآمنة</li>
+<li>يُنفّذ اختبارات SAST وDAST وSCA على قواعد الكود</li>
+</ul>
+
+<h3>🧠 أهم المهارات المطلوبة</h3>
+<ul>
+<li>فهم جيد لتطوير الويب (HTML, JavaScript, Backend)</li>
+<li>معرفة بقائمة OWASP Top 10 وأنواع الثغرات البرمجية</li>
+<li>القدرة على قراءة وتحليل الكود البرمجي</li>
+<li>أساسيات قواعد البيانات وفهم SQL</li>
+<li>معرفة بمنهجيات Agile وDevSecOps</li>
+</ul>
+
+<h3>🛠️ أمثلة على الأدوات المستخدمة</h3>
+${codeBlock(`Burp Suite       — اختبار تطبيقات الويب
+OWASP ZAP        — فحص تلقائي للثغرات
+SonarQube        — فحص أمان الكود (SAST)
+Checkmarx        — تحليل الكود المصدري
+Snyk             — أمان مكتبات الكود`)}
+
+<h3>💡 الفائدة من تعلم هذا المسار</h3>
+<p>مع تضاعف عدد التطبيقات والمواقع يومياً، أصبح أمن التطبيقات من أكثر التخصصات طلباً. أي شركة تطوّر برمجيات تحتاج هذا التخصص ضمن فريقها.</p>
+
+${infoBox('blue','💼 الوظائف المرتبطة','AppSec Engineer — Web Application Penetration Tester — Secure Code Reviewer — DevSecOps Engineer — Product Security Engineer')}
+`;
+}
+
+function lessonPentest9() {
+  return `
+<h3>☁️ مسار أمن السحابة (Cloud Security)</h3>
+<span class="tag orange" style="margin-bottom:14px;display:inline-block">⚡ مستوى الصعوبة: متوسط إلى متقدم</span>
+
+<h3>📌 تعريف المسار</h3>
+<p>أمن السحابة هو من أسرع المسارات نمواً في الأمن السيبراني. مع انتقال معظم الشركات لخدمات الحوسبة السحابية مثل AWS وAzure وGCP، برزت الحاجة الماسة لمتخصصين يفهمون كيف يُؤمَّن هذا البيئة الجديدة.</p>
+
+<h3>🔧 ماذا يفعل متخصص أمن السحابة؟</h3>
+<ul>
+<li>يُصمّم بنية سحابية آمنة ويراجع الإعدادات الأمنية</li>
+<li>يُدير صلاحيات الوصول وهويات المستخدمين في السحابة (IAM)</li>
+<li>يكتشف ويُصلح الإعدادات الخاطئة (Misconfigurations)</li>
+<li>يراقب بيئة السحابة بحثاً عن أي نشاط مشبوه</li>
+<li>يضمن الامتثال للمعايير الأمنية (SOC2, ISO 27001)</li>
+</ul>
+
+<h3>🧠 أهم المهارات المطلوبة</h3>
+<ul>
+<li>فهم إحدى المنصات السحابية الكبرى (AWS أو Azure أو GCP)</li>
+<li>معرفة بالبنية التحتية كوود (Infrastructure as Code)</li>
+<li>فهم مفاهيم IAM والصلاحيات في السحابة</li>
+<li>أساسيات الشبكات في بيئة السحابة</li>
+<li>معرفة بأمان الحاويات (Docker, Kubernetes)</li>
+</ul>
+
+<h3>🛠️ أمثلة على الأدوات المستخدمة</h3>
+${codeBlock(`AWS Security Hub / Azure Defender — مراكز أمان السحابة
+Prowler / ScoutSuite — تدقيق إعدادات السحابة
+Terraform           — إدارة البنية التحتية
+Prisma Cloud        — حماية شاملة للسحابة
+CloudTrail / Azure Monitor — تسجيل الأحداث`)}
+
+<h3>💡 الفائدة من تعلم هذا المسار</h3>
+<p>سوق أمن السحابة يُقدَّر بأكثر من 40 مليار دولار في 2024 ومتوقع أن يتضاعف. الشركات التي تنتقل للسحابة لا تزال تعاني نقصاً حاداً في المتخصصين — مما يعني رواتب مرتفعة جداً وفرصاً واسعة.</p>
+
+${infoBox('green','💼 الوظائف المرتبطة','Cloud Security Engineer — Cloud Security Architect — AWS/Azure Security Specialist — CSPM Analyst — Cloud Compliance Engineer')}
+`;
+}
+
+function lessonPentest10() {
+  return `
+<h3>🎯 كيف تختار مسارك المناسب؟</h3>
+<p>اختيار المسار الصحيح يبدأ بمعرفة نفسك جيداً — ما الذي تستمتع به؟ ما نوع التفكير الذي يناسبك؟ استخدم الدليل التالي:</p>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0">
+<div class="info-box green">
+<div class="ib-title">🔥 تحب التحدي والهجوم؟</div>
+<p>ابدأ بـ <strong>اختبار الاختراق</strong> أو <strong>أمن التطبيقات</strong>. إذا كنت تستمتع بحل الألغاز والبحث عن طرق للتحايل على الأنظمة، هذا مسارك.</p>
+</div>
+<div class="info-box blue">
+<div class="ib-title">📊 تحب التحليل والبيانات؟</div>
+<p>ابدأ بـ <strong>محلل الأمن السيبراني</strong>. إذا كنت تحب قراءة السجلات وتحليل الأنماط وإيجاد الشذوذات، هذا مناسب لك تماماً.</p>
+</div>
+<div class="info-box purple">
+<div class="ib-title">💻 تحب البرمجة والبناء؟</div>
+<p>مسار <strong>مهندس الأمن السيبراني</strong> أو <strong>أمن التطبيقات</strong>. إذا كنت تستمتع بكتابة الكود وبناء الأنظمة، فهنا مكانك.</p>
+</div>
+<div class="info-box orange">
+<div class="ib-title">🌐 تحب الشبكات والأجهزة؟</div>
+<p>مسار <strong>أمن الشبكات</strong> هو بداياتك. إذا كنت تستمتع بفهم كيفية تواصل الأجهزة وحركة البيانات، فهذا طريقك.</p>
+</div>
+<div class="info-box red">
+<div class="ib-title">🔬 تحب البحث العلمي؟</div>
+<p>مسار <strong>الباحث الأمني</strong> ينتظرك. يتطلب صبراً وعمقاً وفضولاً لا ينتهي، لكنه الأكثر تأثيراً وإبداعاً.</p>
+</div>
+<div class="info-box green">
+<div class="ib-title">☁️ تحب التقنيات الحديثة؟</div>
+<p>مسار <strong>أمن السحابة</strong> هو الأسرع نمواً والأعلى طلباً حالياً. ابدأه إذا كنت مهتماً بالحوسبة السحابية.</p>
+</div>
+</div>
+
+<h3>🏆 الفوائد المهنية لتعلم الأمن السيبراني</h3>
+
+<h3>💰 الرواتب</h3>
+<p>يُعدّ الأمن السيبراني من أعلى المجالات التقنية أجراً على مستوى العالم:</p>
+${codeBlock(`SOC Analyst (مبتدئ)      : 50,000 - 80,000 دولار سنوياً
+Security Analyst          : 80,000 - 110,000 دولار سنوياً
+Penetration Tester        : 90,000 - 130,000 دولار سنوياً
+Security Engineer         : 120,000 - 160,000 دولار سنوياً
+Security Architect        : 150,000 - 200,000+ دولار سنوياً
+(الأرقام تقريبية للسوق الأمريكي - تتفاوت حسب الدولة والخبرة)`)}
+
+<h3>🌍 إمكانية العمل عن بُعد</h3>
+<p>الأمن السيبراني من أكثر المجالات ملاءمة للعمل عن بُعد. معظم المهام يمكن أداؤها من أي مكان في العالم عبر الإنترنت، مما يتيح لك العمل مع شركات أمريكية وأوروبية من منزلك، وهو ما يعني دخلاً بالعملة الأجنبية وحرية في اختيار مكان إقامتك.</p>
+
+<h3>📈 مستقبل المجال</h3>
+<ul>
+<li>يُتوقّع وجود <strong>3.5 مليون وظيفة شاغرة</strong> في الأمن السيبراني عالمياً بحلول 2025</li>
+<li>كل تقنية جديدة (الذكاء الاصطناعي، إنترنت الأشياء، الميتافيرس) تُضيف احتياجات أمنية جديدة</li>
+<li>القوانين والتشريعات تُلزم الشركات بتوظيف متخصصين أمنيين</li>
+<li>المجال في نمو مستمر بمعدل يفوق 30% سنوياً</li>
+</ul>
+
+<h3>🎓 شهادات تُسرّع مسيرتك المهنية</h3>
+<ul>
+<li><strong>CompTIA Security+:</strong> نقطة انطلاق ممتازة للمبتدئين</li>
+<li><strong>CEH (Certified Ethical Hacker):</strong> لمسار اختبار الاختراق</li>
+<li><strong>OSCP:</strong> الأكثر احتراماً في اختبار الاختراق</li>
+<li><strong>CISSP:</strong> للمتقدمين والمديرين الأمنيين</li>
+<li><strong>AWS Security Specialty:</strong> لمسار أمن السحابة</li>
+</ul>
+
+${infoBox('green','✅ نصيحة الختام','لا تحاول إتقان كل شيء دفعة واحدة. اختر مساراً واحداً يناسب اهتمامك، وابدأ بتعلم أساسياته بعمق، ثم توسّع تدريجياً. الاتساق في التعلم اليومي أهم من الكمية. كل خبير كان في يوم ما مبتدئاً يسأل نفس أسئلتك.')}
+`;
+}
+
+// ATTACKS LESSONS
+function lessonAttack1() {
+  return `
+<h3>🎣 Phishing — التصيد الاحتيالي</h3>
+<p>Phishing هجوم إلكتروني يستهدف خداع المستخدم للحصول على معلومات حساسة (كلمات مرور، بطاقات بنكية) عبر رسائل أو مواقع مزيفة تبدو حقيقية.</p>
+${infoBox('blue','📊 إحصاء','أكثر من 90% من الهجمات الإلكترونية تبدأ بـ Phishing!')}
+<h3>⚙️ كيف يعمل؟</h3>
+<div class="step-flow">
+<div class="step-item"><div class="step-num">1</div><div class="step-body"><div class="step-title">الإغراء</div><div class="step-desc">رسالة بريد تدّعي أنها من البنك أو PayPal أو Google</div></div></div>
+<div class="step-item"><div class="step-num">2</div><div class="step-body"><div class="step-title">الضغط</div><div class="step-desc">"حسابك محجوب! اضغط هنا فوراً" — إلحاح مصطنع</div></div></div>
+<div class="step-item"><div class="step-num">3</div><div class="step-body"><div class="step-title">الموقع المزيف</div><div class="step-desc">رابط يوجه لموقع يشبه الأصل تماماً</div></div></div>
+<div class="step-item"><div class="step-num">4</div><div class="step-body"><div class="step-title">السرقة</div><div class="step-desc">تُدخل بياناتك — المهاجم يحصل عليها</div></div></div>
+</div>
+<h3>🛡️ كيف تحمي نفسك؟</h3>
+<ul>
+<li>تحقق دائماً من عنوان الإيميل المُرسِل</li>
+<li>لا تضغط الروابط — اكتب عنوان الموقع يدوياً</li>
+<li>تحقق من رابط الموقع (paypa1.com وليس paypal.com)</li>
+<li>تحقق من HTTPS والقفل الأخضر</li>
+<li>استخدم MFA — حتى لو سُرقت كلمتك يكون محمياً</li>
+</ul>
+`;
+}
+
+function lessonAttack2() {
+  return `
+<h3>🦠 Malware — البرمجيات الخبيثة</h3>
+<p>Malware (Malicious Software) مصطلح شامل لأي برنامج مصمم لإلحاق الضرر بالنظام أو سرقة البيانات أو التجسس.</p>
+<h3>📋 أنواع Malware</h3>
+<ul>
+<li><strong>Virus:</strong> يُلصق نفسه بملفات ويتكاثر</li>
+<li><strong>Worm:</strong> يتكاثر بدون ملف مضيف عبر الشبكة</li>
+<li><strong>Trojan:</strong> يتنكر كبرنامج شرعي لكنه خبيث</li>
+<li><strong>Ransomware:</strong> يُشفّر ملفاتك ويطلب فدية</li>
+<li><strong>Spyware:</strong> يتجسس عليك ويسرق بياناتك</li>
+<li><strong>Rootkit:</strong> يختبئ عميقاً في النظام</li>
+<li><strong>Keylogger:</strong> يسجّل كل ما تكتبه</li>
+</ul>
+<h3>🛡️ الحماية</h3>
+<ul>
+<li>برنامج مكافحة فيروسات محدّث</li>
+<li>تحديث نظام التشغيل والبرامج</li>
+<li>تجنّب تحميل البرامج من مصادر غير موثوقة</li>
+<li>Backup منتظم لملفاتك</li>
+<li>تجنّب فتح مرفقات البريد المشبوهة</li>
+</ul>
+`;
+}
+
+function lessonAttack3() {
+  return `
+<h3>🧬 الفيروسات (Virus)</h3>
+<p>الفيروس برنامج خبيث يُلصق نفسه بملف نظيف ويُصيب الملفات الأخرى عند تنفيذها، مثل الفيروسات البيولوجية تماماً.</p>
+<h3>⚙️ كيف يعمل الفيروس؟</h3>
+<div class="step-flow">
+<div class="step-item"><div class="step-num">1</div><div class="step-body"><div class="step-title">الإصابة</div><div class="step-desc">تُنفّذ ملفاً مصاباً (برنامج، مستند، مرفق)</div></div></div>
+<div class="step-item"><div class="step-num">2</div><div class="step-body"><div class="step-title">الانتشار</div><div class="step-desc">الفيروس يُلصق نفسه بملفات أخرى في نظامك</div></div></div>
+<div class="step-item"><div class="step-num">3</div><div class="step-body"><div class="step-title">الانتقال</div><div class="step-desc">يُشارك الملفات المصابة مع آخرين</div></div></div>
+<div class="step-item"><div class="step-num">4</div><div class="step-body"><div class="step-title">الفعل الخبيث</div><div class="step-desc">يُنفّذ هدفه: حذف ملفات، تشفير، إرسال بيانات</div></div></div>
+</div>
+${infoBox('green','🛡️ الوقاية خير من العلاج','Antivirus جيد + عدم تنفيذ ملفات مجهولة المصدر = حماية ممتازة')}
+`;
+}
+
+function lessonAttack4() {
+  return `
+<h3>💪 Brute Force — هجوم القوة العمياء</h3>
+<p>Brute Force هجوم يجرّب المهاجم فيه آلاف أو ملايين كلمات المرور المحتملة تلقائياً حتى يجد الصحيحة.</p>
+<h3>📋 أنواعه</h3>
+<ul>
+<li><strong>Dictionary Attack:</strong> يجرّب كلمات من قاموس معروف</li>
+<li><strong>Pure Brute Force:</strong> يجرّب كل التركيبات الممكنة</li>
+<li><strong>Credential Stuffing:</strong> يجرّب بيانات مسرّبة من اختراقات سابقة</li>
+<li><strong>Rainbow Table:</strong> يقارن hash كلمة المرور بجداول محسوبة</li>
+</ul>
+<h3>🛡️ الحماية</h3>
+<ul>
+<li>كلمات مرور طويلة ومعقدة (12+ حرف)</li>
+<li>MFA — حتى لو عرف كلمتك لا يستطيع الدخول</li>
+<li>تأخير تلقائي بعد محاولات فاشلة</li>
+<li>حجب IP بعد عدد من المحاولات الفاشلة</li>
+<li>CAPTCHA</li>
+</ul>
+${infoBox('blue','📊 مثال','كلمة مرور من 6 أحرف صغيرة: يحسبها Brute Force في ثوانٍ. 12 حرف مع تنوع: آلاف السنين!')}
+`;
+}
+
+function lessonAttack5() {
+  return `
+<h3>🕴️ Man-in-the-Middle (MitM)</h3>
+<p>هجوم يتموضع فيه المهاجم بين طرفين يتواصلان دون علمهما، فيستطيع قراءة البيانات أو تعديلها.</p>
+<h3>⚙️ كيف يعمل مفاهيمياً؟</h3>
+${infoBox('blue','📡 السيناريو','أنت تتحدث مع البنك. المهاجم يقف بينكما يستقبل رسائلك ويُعيد إرسالها. تعتقد أنك تتحدث مع البنك، والبنك يعتقد أنه يتحدث معك — لكن المهاجم يقرأ كل شيء!')}
+<h3>📋 أساليبه</h3>
+<ul>
+<li><strong>ARP Spoofing:</strong> يزوّر ترجمة IP-MAC لاعتراض الشبكة المحلية</li>
+<li><strong>DNS Spoofing:</strong> يزوّر DNS لتوجيهك لموقع مزيف</li>
+<li><strong>SSL Stripping:</strong> يُحوّل HTTPS لـ HTTP ليرى بياناتك</li>
+<li><strong>Evil Twin:</strong> شبكة WiFi مزيفة بنفس اسم الحقيقية</li>
+</ul>
+<h3>🛡️ الحماية</h3>
+<ul>
+<li>HTTPS دائماً — يمنع قراءة البيانات حتى مع الاعتراض</li>
+<li>VPN على الشبكات العامة</li>
+<li>تجنب WiFi العام للعمليات الحساسة</li>
+<li>تحقق من شهادة الموقع (القفل الأخضر)</li>
+</ul>
+`;
+}
+
+function lessonAttack6() {
+  return `
+<h3>🌊 DDoS — هجوم الحرمان الموزع من الخدمة</h3>
+<p>DDoS (Distributed Denial of Service) إغراق الخادم بملايين الطلبات من آلاف الأجهزة المخترقة حتى يعجز عن الخدمة ويتوقف.</p>
+${infoBox('blue','🤖 Botnet','المهاجم يُحكم سيطرته على آلاف الأجهزة المصابة (Zombies) ويوجّهها لمهاجمة الهدف معاً')}
+<h3>📋 أنواعه</h3>
+<ul>
+<li><strong>Volume Attack:</strong> إغراق بكميات ضخمة من البيانات</li>
+<li><strong>Protocol Attack:</strong> استغلال ثغرات في البروتوكولات</li>
+<li><strong>Application Attack:</strong> استهداف تطبيقات الويب</li>
+</ul>
+<h3>🛡️ الحماية</h3>
+<ul>
+<li>CDN (Content Delivery Network) — يوزع الضغط</li>
+<li>Rate Limiting — تقييد الطلبات من مصدر واحد</li>
+<li>خدمات مكافحة DDoS (Cloudflare, Akamai)</li>
+<li>Anycast Routing — توزيع الطلبات على مراكز بيانات متعددة</li>
+</ul>
+`;
+}
+
+function lessonAttack7() {
+  return `
+<h3>🎭 Social Engineering — الهندسة الاجتماعية</h3>
+<p>التلاعب النفسي بالأشخاص لجعلهم يكشفون معلومات أو يتخذون إجراءات تُفيد المهاجم. الإنسان دائماً أضعف حلقة في سلسلة الأمان.</p>
+<h3>📋 أساليبها</h3>
+<ul>
+<li><strong>Phishing:</strong> رسائل خادعة (تعلمناها)</li>
+<li><strong>Pretexting:</strong> اختراع قصة (أنا موظف IT، أحتاج كلمة مرورك)</li>
+<li><strong>Baiting:</strong> إغراء (USB مجاني في مكان عام)</li>
+<li><strong>Quid Pro Quo:</strong> مقايضة (دعم تقني مجاني مقابل معلوماتك)</li>
+<li><strong>Tailgating:</strong> الدخول خلف شخص مُصرَّح له فيزيائياً</li>
+</ul>
+${infoBox('red','🧠 لماذا فعّالة جداً؟','الأنظمة الأمنية تحمي من البرمجيات، لكن Social Engineering يستهدف العقل البشري — لا يوجد Firewall للعقل!')}
+<h3>🛡️ الحماية</h3>
+<ul>
+<li>توعية الموظفين وتدريبهم</li>
+<li>التحقق من هوية من يطلب منك معلومات</li>
+<li>عدم مشاركة معلومات حساسة هاتفياً أو بالبريد</li>
+<li>سياسة "ثق لكن تحقق"</li>
+</ul>
+`;
+}
+
+// =================== APP STATE ===================
+
+let state = {
+  currentSection: 'dashboard',
+  currentCourse: null,
+  currentLessonIdx: 0,
+  completed: JSON.parse(localStorage.getItem('completedLessons') || '[]'),
+  level: localStorage.getItem('userLevel') || null,
+  levelName: localStorage.getItem('userLevelName') || 'غير محدد',
+  notes: localStorage.getItem('userNotes') || '',
+};
+
+function saveState() {
+  localStorage.setItem('completedLessons', JSON.stringify(state.completed));
+  localStorage.setItem('userLevel', state.level || '');
+  localStorage.setItem('userLevelName', state.levelName || '');
+  localStorage.setItem('userNotes', state.notes);
+}
+
+function totalLessons() {
+  return Object.values(COURSES).reduce((a, c) => a + c.lessons.length, 0);
+}
+
+function completedCount() {
+  return state.completed.length;
+}
+
+function courseProgress(courseKey) {
+  const lessons = COURSES[courseKey].lessons;
+  const done = lessons.filter(l => state.completed.includes(l.id)).length;
+  return { done, total: lessons.length, pct: Math.round(done / lessons.length * 100) };
+}
+
+// =================== SCREENS ===================
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id + '-screen').classList.add('active');
+}
+
+// =================== QUIZ ===================
+
+let quizAnswers = [];
+let currentQ = 0;
+
+function startQuiz() {
+  quizAnswers = [];
+  currentQ = 0;
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function retakeQuiz() {
+  startQuiz();
+  showScreen('quiz');
+}
+
+function renderQuestion() {
+  const q = QUIZ_QUESTIONS[currentQ];
+  const total = QUIZ_QUESTIONS.length;
+  document.getElementById('qProgressFill').style.width = (currentQ / total * 100) + '%';
+  document.getElementById('qCounter').textContent = `السؤال ${currentQ + 1} من ${total}`;
+
+  document.getElementById('questionArea').innerHTML = `
+    <div class="question-card fade-in">
+      <div class="question-text">${currentQ + 1}. ${q.q}</div>
+      <div class="options-grid">
+        ${q.opts.map((opt, i) => `<button class="option-btn" onclick="selectAnswer(${i})">${opt}</button>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function selectAnswer(idx) {
+  const q = QUIZ_QUESTIONS[currentQ];
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.ans) btn.classList.add('correct');
+    if (i === idx && idx !== q.ans) btn.classList.add('wrong');
+  });
+  quizAnswers.push(idx === q.ans);
+
+  setTimeout(() => {
+    currentQ++;
+    if (currentQ < QUIZ_QUESTIONS.length) renderQuestion();
+    else showResult();
+  }, 900);
+}
+
+function showResult() {
+  const score = quizAnswers.filter(Boolean).length;
+  const pct = Math.round(score / QUIZ_QUESTIONS.length * 100);
+
+  let level, levelName, color, emoji, desc;
+  if (pct < 30) {
+    level = 'beginner'; levelName = 'مبتدئ'; color = '#00aaff'; emoji = '🌱';
+    desc = 'لا تقلق! كل خبير بدأ من الصفر. ستجد في المنصة كل ما تحتاجه من البداية. ابدأ بقسم الشبكات.';
+  } else if (pct < 55) {
+    level = 'beginner-adv'; levelName = 'مبتدئ متقدم'; color = '#00ff88'; emoji = '🚀';
+    desc = 'لديك قاعدة جيدة! يمكنك البدء من أي مسار وتعلم ما تحتاجه. ركّز على ملء الفجوات.';
+  } else if (pct < 80) {
+    level = 'intermediate'; levelName = 'متوسط'; color = '#aa44ff'; emoji = '⚡';
+    desc = 'ممتاز! معرفتك جيدة. ركّز على مسارات الأمن السيبراني المتقدمة واختر التخصص الذي يناسب اهتمامك.';
+  } else {
+    level = 'advanced'; levelName = 'متقدم'; color = '#ff8800'; emoji = '🏆';
+    desc = 'رائع! مستواك متقدم. استخدم المنصة لتعمّق معرفتك وملء أي فجوات تقنية.';
+  }
+
+  state.level = level;
+  state.levelName = levelName;
+  saveState();
+
+  showScreen('result');
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultScore').innerHTML = `<span style="color:${color}">${score}</span><span style="font-size:24px;color:var(--text3)">/${QUIZ_QUESTIONS.length}</span>`;
+  document.getElementById('resultLevelText').textContent = `${pct}% إجابات صحيحة`;
+  document.getElementById('resultBadge').innerHTML = `<span style="background:${color}22;color:${color};border:1px solid ${color}44;border-radius:30px;padding:8px 24px">${emoji} ${levelName}</span>`;
+  document.getElementById('resultDesc').textContent = desc;
+}
+
+function skipToMain() {
+  state.level = 'beginner';
+  state.levelName = 'مبتدئ';
+  saveState();
+  goToMain();
+}
+
+function goToMain() {
+  showScreen('main');
+  updateSidebar();
+  showSection('dashboard');
+}
+
+// =================== SIDEBAR ===================
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+}
+
+function updateSidebar() {
+  const total = totalLessons();
+  const done = completedCount();
+  const pct = Math.round(done / total * 100);
+  document.getElementById('sidebarLevel').textContent = state.levelName || 'مبتدئ';
+  document.getElementById('sidebarProgress').textContent = `${done} من ${total} درس مكتمل`;
+  document.getElementById('sidebarProgressFill').style.width = pct + '%';
+}
+
+function setActiveNav(id) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const el = document.getElementById('nav-' + id);
+  if (el) el.classList.add('active');
+}
+
+// =================== SECTIONS ===================
+
+function showSection(name) {
+  closeSidebar();
+  state.currentSection = name;
+  setActiveNav(name);
+
+  if (name === 'dashboard') {
+    renderDashboard();
+    document.getElementById('topbarTitle').textContent = 'لوحة التحكم';
+  } else if (name === 'notes') {
+    renderNotes();
+    document.getElementById('topbarTitle').textContent = 'ملاحظاتي';
+  }
+}
+
+function renderDashboard() {
+  const total = totalLessons();
+  const done = completedCount();
+  const pct = Math.round(done / total * 100);
+
+  const content = `
+    <div class="fade-in">
+      <div class="dashboard-grid">
+        <div class="stat-card green"><div class="stat-value">${state.levelName}</div><div class="stat-label">مستواك الحالي</div></div>
+        <div class="stat-card blue"><div class="stat-value">${pct}%</div><div class="stat-label">نسبة التقدم الكلي</div></div>
+        <div class="stat-card purple"><div class="stat-value">${done}</div><div class="stat-label">دروس مكتملة</div></div>
+        <div class="stat-card orange"><div class="stat-value">${total - done}</div><div class="stat-label">دروس متبقية</div></div>
+      </div>
+      <div class="section-title">المسارات التعليمية <div class="st-line"></div></div>
+      <div class="courses-grid">
+        ${Object.entries(COURSES).map(([key, c]) => {
+          const p = courseProgress(key);
+          return `
+          <div class="course-card ${c.class}" onclick="showCourseList('${key}')">
+            <div class="course-icon">${c.icon}</div>
+            <div class="course-name">${c.name}</div>
+            <div class="course-desc">${c.desc}</div>
+            <div class="course-meta">
+              <span>📚 ${c.lessons.length} درس</span>
+              <span>✅ ${p.done} مكتمل</span>
+            </div>
+            <div class="course-progress-wrap">
+              <div class="course-progress-bar"><div class="course-progress-fill" style="width:${p.pct}%"></div></div>
+              <div class="course-progress-text">${p.pct}%</div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+  document.getElementById('contentArea').innerHTML = content;
+}
+
+function renderNotes() {
+  document.getElementById('contentArea').innerHTML = `
+    <div class="fade-in">
+      <div style="margin-bottom:16px;font-size:16px;font-weight:600">📝 ملاحظاتي الشخصية</div>
+      <textarea class="notes-textarea" id="notesTextarea" placeholder="اكتب ملاحظاتك هنا... يتم الحفظ تلقائياً">${state.notes}</textarea>
+      <div class="notes-save-row">
+        <span class="notes-saved-msg" id="notesSavedMsg">✅ تم الحفظ</span>
+        <button class="btn-ghost" onclick="clearNotes()">مسح الكل</button>
+        <button class="btn-primary" onclick="saveNotes()">💾 حفظ</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('notesTextarea').addEventListener('input', function() {
+    state.notes = this.value;
+  });
+}
+
+function saveNotes() {
+  state.notes = document.getElementById('notesTextarea').value;
+  saveState();
+  const msg = document.getElementById('notesSavedMsg');
+  msg.classList.add('show');
+  setTimeout(() => msg.classList.remove('show'), 2000);
+}
+
+function clearNotes() {
+  if (confirm('هل تريد مسح جميع الملاحظات؟')) {
+    state.notes = '';
+    document.getElementById('notesTextarea').value = '';
+    saveState();
+  }
+}
+
+// =================== COURSES ===================
+
+function showCourseList(courseKey) {
+  closeSidebar();
+  state.currentCourse = courseKey;
+  setActiveNav(courseKey);
+  const course = COURSES[courseKey];
+  const p = courseProgress(courseKey);
+  document.getElementById('topbarTitle').textContent = course.name;
+
+  const lessons = course.lessons.map((l, i) => {
+    const done = state.completed.includes(l.id);
+    return `
+      <div class="lesson-item ${done ? 'completed' : ''}" onclick="showLesson('${courseKey}', ${i})">
+        <div class="lesson-num">${i + 1}</div>
+        <div class="lesson-info">
+          <div class="lesson-item-title">${l.icon} ${l.title}</div>
+        </div>
+        <div class="lesson-check">${done ? '✅' : '○'}</div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('contentArea').innerHTML = `
+    <div class="fade-in">
+      <div class="breadcrumb" style="margin-bottom:16px">
+        <span class="bc-link" onclick="showSection('dashboard')">الرئيسية</span>
+        <span class="bc-sep">←</span>
+        <span>${course.name}</span>
+      </div>
+      <div class="lesson-header">
+        <div class="lesson-header-icon">${course.icon}</div>
+        <div class="lesson-header-info">
+          <div class="lesson-header-title">${course.name}</div>
+          <div class="lesson-header-meta">${course.desc}</div>
+          <div style="margin-top:10px">
+            <span class="tag green">${p.done}/${p.total} مكتمل</span>
+            <span class="tag blue">${p.pct}% تقدم</span>
+          </div>
+          <div class="course-progress-bar" style="margin-top:10px;height:6px">
+            <div class="course-progress-fill" style="width:${p.pct}%;background:var(--green)"></div>
+          </div>
+        </div>
+      </div>
+      <div class="section-title">الدروس <div class="st-line"></div></div>
+      <div class="lesson-list">${lessons}</div>
+    </div>
+  `;
+}
+
+function showLesson(courseKey, idx) {
+  state.currentCourse = courseKey;
+  state.currentLessonIdx = idx;
+  const course = COURSES[courseKey];
+  const lesson = course.lessons[idx];
+  const done = state.completed.includes(lesson.id);
+  document.getElementById('topbarTitle').textContent = lesson.title;
+
+  document.getElementById('contentArea').innerHTML = `
+    <div class="fade-in">
+      <div class="breadcrumb" style="margin-bottom:16px">
+        <span class="bc-link" onclick="showSection('dashboard')">الرئيسية</span>
+        <span class="bc-sep">←</span>
+        <span class="bc-link" onclick="showCourseList('${courseKey}')">${course.name}</span>
+        <span class="bc-sep">←</span>
+        <span>${lesson.title}</span>
+      </div>
+      <div class="lesson-header">
+        <div class="lesson-header-icon">${lesson.icon}</div>
+        <div class="lesson-header-info">
+          <div class="lesson-header-title">${lesson.title}</div>
+          <div class="lesson-header-meta">
+            <span class="tag blue">${course.name}</span>
+            <span class="tag ${done ? 'green' : ''}">${done ? '✅ مكتمل' : '○ غير مكتمل'}</span>
+          </div>
+          <div class="lesson-actions">
+            <button class="btn-complete ${done ? 'done' : ''}" id="completeBtn" onclick="toggleComplete('${lesson.id}')">
+              ${done ? '✅ مكتمل' : '○ وضع علامة مكتمل'}
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-content">${lesson.content}</div>
+      <div class="lesson-nav">
+        <button class="lesson-nav-btn" onclick="prevLesson()" ${idx === 0 ? 'disabled' : ''}>▶ السابق</button>
+        <span style="font-size:13px;color:var(--text3);align-self:center">${idx + 1} / ${course.lessons.length}</span>
+        <button class="lesson-nav-btn" onclick="nextLesson()" ${idx === course.lessons.length - 1 ? 'disabled' : ''}>◀ التالي</button>
+      </div>
+    </div>
+  `;
+}
+
+function toggleComplete(id) {
+  if (state.completed.includes(id)) {
+    state.completed = state.completed.filter(x => x !== id);
+  } else {
+    state.completed.push(id);
+  }
+  saveState();
+  updateSidebar();
+  showLesson(state.currentCourse, state.currentLessonIdx);
+}
+
+function prevLesson() {
+  if (state.currentLessonIdx > 0) showLesson(state.currentCourse, state.currentLessonIdx - 1);
+}
+
+function nextLesson() {
+  const course = COURSES[state.currentCourse];
+  if (state.currentLessonIdx < course.lessons.length - 1) {
+    // Auto-complete current
+    const currentId = course.lessons[state.currentLessonIdx].id;
+    if (!state.completed.includes(currentId)) {
+      state.completed.push(currentId);
+      saveState();
+      updateSidebar();
+    }
+    showLesson(state.currentCourse, state.currentLessonIdx + 1);
+  }
+}
+
+// =================== TERM POPUP ===================
+
+function showTermPopup(key) {
+  const data = TERMS[key];
+  if (!data) return;
+
+  document.getElementById('popupTitle').textContent = data.title;
+  document.getElementById('popupBody').innerHTML = `
+    <div class="popup-section"><h4>ما هو؟</h4><p>${data.what}</p></div>
+    <div class="popup-section"><h4>لماذا يستخدم؟</h4><p>${data.why}</p></div>
+    <div class="popup-section"><h4>كيف يعمل؟</h4><p>${data.how}</p></div>
+    <div class="popup-section"><h4>مثال واقعي</h4><p>${data.example}</p></div>
+    <div class="popup-section"><h4>تطبيق عملي</h4><p>${data.practical}</p></div>
+    <div class="popup-section"><h4>أهميته في الأمن السيبراني</h4><p>${data.security}</p></div>
+  `;
+  document.getElementById('termPopup').classList.add('show');
+}
+
+function closeTermPopup(e) {
+  if (e.target === document.getElementById('termPopup')) closeTermPopupDirect();
+}
+
+function closeTermPopupDirect() {
+  document.getElementById('termPopup').classList.remove('show');
+}
+
+// =================== INIT ===================
+
+window.onload = function() {
+  // If returning user with saved level
+  if (state.level && state.levelName) {
+    document.getElementById('welcome-screen').querySelector('.welcome-subtitle').innerHTML =
+      `مرحباً بعودتك! مستواك: <strong style="color:var(--green)">${state.levelName}</strong><br>استمر في التعلم من حيث توقفت`;
+  }
+};
+</script>
+</body>
+</html>
